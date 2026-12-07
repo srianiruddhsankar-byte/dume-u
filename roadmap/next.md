@@ -1,21 +1,42 @@
 # Next
 
+Queued in build order. Start only after the section before is done, or when Sir asks.
+
 ## 2. U (mechanic)
-- [ ] U-007 Safe auto-fixes
-- [ ] U-008 Fix pipeline
-- [ ] U-012 Auto undo
-- [ ] U-003 Mistake log becomes tests
-- [ ] U-006 Limit guard
-- [ ] U-013 Watches the free AIs
-- [ ] U-018 Proactive suggestions
-- [ ] U-015 Four changelogs
+- [ ] 19. U safety rails first: `u/` blocked from `dume/**`, `u/rollback_guard.py`,
+       `bridge/key_metadata.json`, `.github/workflows/**` (CI check fails any PR that touches them);
+       kill switch (`paused: true` stops all U jobs). (U-001, U-007)
+- [ ] 20. Sir: `JARVIS_PR_TOKEN` fine-grained token, Jarvis repo only, Contents + Pull requests,
+       no admin, no merge bypass; Jarvis `main` protected so only Sir merges. (U-008)
+- [ ] 21. U action log `logs/u_actions.jsonl` + U report format in `reports/u/`. (U-009)
+- [ ] 22. Mistake log: pull "that's wrong, Jarvis" cases from the inbox, scrub to placeholders,
+       turn each into a test in `dume/tests/generated/`. Needs Gate A. (U-003)
+- [ ] 23. `bridge/models.json` free-model order (Jarvis only accepts models on its own allowlist). (U-006)
+- [ ] 24. Safe rules: switch to a backup model, retry a failed reminder; cooldown per issue. (U-007)
+- [ ] 25. Limit guard: spread work across free models before a limit is hit. (U-006, U-014)
+- [ ] 26. Watch the free AIs: move off a model that gets slow, bad or shut down. (U-013)
+- [ ] 27. Code surgeon: minimal-diff fix on a branch in the Jarvis repo, only the failing file sent. (U-008)
+- [ ] 28. Second free AI reviews the fix; DUM-E reruns all tests; max 3 tries, then hand to Claude. (U-008)
+- [ ] 29. Fix PR with a plain end report; Sir merges or bins it. U never merges. (U-008, U-009)
+- [ ] 30. Auto undo: if health drops after a merge, U opens a revert PR and alerts Sir. (U-012)
+- [ ] 31. Proactive suggestions: faster model, slow tool, repeated ask; suggestions only. (U-018)
+- [ ] 32. Four weekly changelogs in `updates/` (Jarvis, DUM-E, U, fixes). (U-015)
 
 ## 3. PWA dashboard with push alerts
-- [ ] U-016 Their own home (dashboard + push)
-- [ ] U-004 Morning systems check (needs Jarvis link; only when Sir says)
+- [ ] 33. Read-only dashboard on GitHub Pages: status, health %, reports, changelogs. Sanitized,
+       shows "Sir" only on the device. (U-016)
+- [ ] 34. Gauges for limits and expiring keys. (U-014)
+- [ ] 35. Installable PWA (`manifest.json`, `sw.js`) + Sir: VAPID keys into GitHub Secrets. (U-016, P-005)
+- [ ] 36. `bridge/notifier.py`: Web Push from Actions on PASS to FAIL and recovery only, 6 h cooldown;
+       check-ins, breakages and fix suggestions (fixes run only after Sir approves). (U-016, U-018)
+- [ ] 37. Outside watcher: free uptime service checks `latest_status.json` is fresh. (U-016, P-001)
+- [ ] 38. Kill switch button on the dashboard (safe way to flip `paused`, decided then). (U-016)
+- [ ] 39. Morning systems check line for Jarvis's brief. Needs Gate A and Sir's OK. (U-004)
 
 ## 4. Dell home server (Phase 2)
-- [ ] Move DUM-E and U to the Dell (from U-001)
+- [ ] 40. Sir: Ubuntu Server + Docker + Tailscale on the Dell. (U-001)
+- [ ] 41. Move DUM-E and U jobs to the Dell, keep Actions as backup. (U-001)
+- [ ] 42. Chat box on the dashboard to talk to DUM-E and U, private over Tailscale. (U-016)
 
 ## On hold
-- U-017 Security checks go to EDITH
+- U-017 Security checks go to EDITH (after DUM-E and U; EDITH can only watch, alert and press the kill switch).
