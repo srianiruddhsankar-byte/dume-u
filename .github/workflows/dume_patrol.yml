@@ -1,0 +1,64 @@
+name: DUM-E patrol
+
+# Every 4 hours at 17 minutes past (IST): 00:17, 04:17, 08:17, 12:17, 16:17, 20:17.
+# Off-minute on purpose: GitHub is busiest on the hour.
+on:
+  schedule:
+    - cron: "47 2,6,10,14,18,22 * * *"
+  workflow_dispatch:
+
+# Only one patrol at a time; a new one waits instead of overlapping.
+concurrency:
+  group: dume-patrol
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  patrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      # Results live on their own "status" branch, so main stays PR-only.
+      - name: Open the status branch
+        run: |
+          if git ls-remote --exit-code --heads origin status; then
+            git fetch origin status
+            git worktree add -B status status-data origin/status
+          else
+            git worktree add --orphan -b status status-data
+          fi
+
+      - name: Run DUM-E
+        id: patrol
+        continue-on-error: true
+        env:
+          JARVIS_API_URL: ${{ secrets.JARVIS_API_URL }}
+          DUME_TEST_API_KEY: ${{ secrets.DUME_TEST_API_KEY }}
+          DUME_PRIVATE_NAMES: ${{ secrets.DUME_PRIVATE_NAMES }}
+        run: python -m dume.run_patrol --out status-data
+
+      - name: Save sanitized results
+        working-directory: status-data
+        run: |
+          git config user.name "dume-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "DUM-E patrol results" || exit 0
+          git push origin status
+
+      # RED fails the run, so GitHub's own failure email alerts Sir.
+      - name: Alert if RED
+        if: steps.patrol.outcome == 'failure'
+        run: exit 1

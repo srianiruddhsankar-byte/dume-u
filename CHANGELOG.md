@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-08
+- Steps 14 and 15: watchdog (`dume/watchdog.py`, hourly `dume_watchdog.yml`, keeps schedules on), weekly
+  score + 30-day pruning (`dume/weekly_digest.py`), limits check in every patrol (P-012). 37 tests pass.
+- Logged idea U-019 (DUM-E that learns by itself, on hold).
+- Step 13: patrol runner `dume/run_patrol.py` and `dume_patrol.yml` (fake Jarvis until Gate A). 31 tests pass.
+  Logged P-011.
+- Step 12: report writer `bridge/status_publisher.py` writes `latest_status.json`, `logs/dume_runs.jsonl` and
+  a plain report in `reports/dume/`, all sanitized. 29 tests pass.
+- Steps 1, 2 and 5: kill switch flag `paused: false`, shared leak guard `dume/sanitize.py`, gitleaks settings,
+  fake Jarvis for tests; every DUM-E request now sends `X-Dume-Test-Run: true` (P-009). 26 tests pass.
+  Sir added CI file `ci.yml`; steps 1 and 2 done. Logged P-010 (route names to map at Gate A).
+- Audited the Antigravity build: DUM-E checks, self health, limits and mistake compiler built (17 tests pass).
+- Marked roadmap steps 4 and 6-11 done, and partly done items; U and bridge files are stubs only.
+- Added `.gitignore`. Logged problems P-006..P-008. Idea statuses now match the roadmap.
+
 ## 2026-12-07
 - Made the roadmap step-by-step (steps 1-42, one PR each) with a Jarvis connection gate.
 - Logged known problems P-001..P-005.

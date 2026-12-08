@@ -1,0 +1,31 @@
+{
+  "models": [
+    {
+      "id": "gemini-free-coder",
+      "provider": "google",
+      "role": "coder",
+      "tier": "free",
+      "daily_limit": 1000,
+      "priority": 1,
+      "enabled": true
+    },
+    {
+      "id": "qwen-free-reviewer",
+      "provider": "openrouter",
+      "role": "reviewer",
+      "tier": "free",
+      "daily_limit": 1000,
+      "priority": 2,
+      "enabled": true
+    },
+    {
+      "id": "groq-free-fallback",
+      "provider": "groq",
+      "role": "fallback",
+      "tier": "free",
+      "daily_limit": 14400,
+      "priority": 3,
+      "enabled": true
+    }
+  ]
+}

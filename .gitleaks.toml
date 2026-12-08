@@ -1,0 +1,11 @@
+# Secret scan settings (step 2). Uses gitleaks' default rules.
+# Only the test files are skipped, because they hold obviously fake keys on purpose.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake keys used in tests"
+paths = [
+  '''dume/tests/test_core_skills\.py''',
+  '''dume/tests/test_fake_jarvis_and_safety\.py''',
+]

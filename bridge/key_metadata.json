@@ -1,0 +1,18 @@
+{
+  "keys": [
+    {
+      "name": "groq_api_key",
+      "env_var": "GROQ_API_KEY",
+      "provider": "groq",
+      "expires_at": null,
+      "rotation_days": 90
+    },
+    {
+      "name": "github_pr_token",
+      "env_var": "GITHUB_TOKEN",
+      "provider": "github",
+      "expires_at": null,
+      "rotation_days": 90
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+# DUM-E and U configuration
+# No secrets, API keys, or personal data should be stored here.
+# Use environment variables for tokens and private endpoints.
+
+# Kill switch: true stops all U jobs. DUM-E keeps watching and reporting.
+paused: false
+
+# fake = test against the built-in fake Jarvis. Switch to live only at Gate A (Sir says so).
+jarvis_mode: fake
+
+# Android app build check (live mode only). Fill in the app repo at Gate A.
+android_build:
+  repo: ""
+  workflow_file: android.yml
+
+latency_thresholds:
+  warning_ms: 2500
+  critical_ms: 5000
+  timeout_ms: 10000
+
+retention:
+  reports_days: 30
+  logs_days: 30
+  updates_days: 30
+
+retry_and_cooldown:
+  max_fix_attempts: 3
+  retry_backoff_seconds: 30
+  auto_fix_cooldown_seconds: 300
+  rollback_window_seconds: 900
+
+limits_warning:
+  usage_warning_percent: 80
+  usage_critical_percent: 95
+  key_expiry_warning_days: 7
+
+targets:
+  - name: jarvis
+    repo: example-owner/jarvis
+    default_branch: main
+    health_url: https://jarvis.example.invalid/health
+    enabled: true
+  - name: corelink
+    repo: example-owner/corelink
+    default_branch: main
+    health_url: https://corelink.example.invalid/health
+    enabled: false
+
+notifications:
+  provider: ntfy
+  topic_env: DUME_NTFY_TOPIC
+  server_url: https://ntfy.sh

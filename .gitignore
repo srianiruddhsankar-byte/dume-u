@@ -1,0 +1,16 @@
+# Secrets and local settings (never commit)
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# Python and test leftovers
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Mac
+.DS_Store

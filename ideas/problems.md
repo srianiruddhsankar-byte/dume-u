@@ -1,18 +1,43 @@
 # Problems (P-xxx)
 
-Known problems to solve, from the blueprint. Next free: P-006.
+Known problems to solve, from the blueprint. Next free: P-013.
 
 - **P-001 · Scheduled runs can be late or stop**: GitHub cron runs can be delayed, and a stalled DUM-E
   would go unnoticed. Fix: watchdog with a 4.5 h grace, plus an outside uptime watcher.
-  - Status: Open · Roadmap: steps 14, 37
+  - Status: Watchdog built (step 14); outside watcher still open · Roadmap: steps 14, 37
 - **P-002 · GitHub turns off schedules after 60 days without activity**: Fix: DUM-E's regular sanitized
   commits keep the repo active; the watchdog alerts if schedules stop.
-  - Status: Open · Roadmap: step 14
+  - Status: Built (step 14: watchdog re-enables both schedules hourly); confirm after 60 days · Roadmap: step 14
 - **P-003 · Gemini doesn't report usage**: its gauge must be estimated from DUM-E's own request count.
-  - Status: Open · Roadmap: step 11
+  - Status: Open (estimator built in step 11; needs U's own request count) · Roadmap: steps 11, 25
 - **P-004 · Jarvis has no test routes yet**: today it only has `/chat`. Stage 0 in the Jarvis repo adds
   the test key, test tag, cleanup and mistake inbox. Only after Sir says connect.
   - Status: Open · Roadmap: step 17
 - **P-005 · iPad push needs a Home Screen install**: Web Push on iPad only works after the dashboard is
   added to the Home Screen once.
   - Status: Open · Roadmap: step 35
+- **P-006 · Two alert apps planned**: `config.yaml` and the `bridge/notifier.py` stub use ntfy (as in U-016),
+  but the roadmap plans Web Push from the PWA. Sir picks one before step 36.
+  - Status: Open · Roadmap: step 36
+- **P-007 · No `.gitignore`**: Mac and Python leftovers (`.DS_Store`, `__pycache__`, `.pytest_cache`) would have
+  been pushed. Fix: `.gitignore` added (secrets, Python leftovers, Mac files).
+  - Status: Done (2026-12-08) · Roadmap: step 1
+- **P-008 · Placeholder model names**: `bridge/models.json` uses made-up IDs (`gemini-free-coder`,
+  `qwen-free-reviewer`, `groq-free-fallback`). Swap in real free model IDs from Jarvis's allowlist.
+  `key_metadata.json` had a made-up expiry date too; set to null until real keys exist (step 20).
+  - Status: Open · Roadmap: step 23
+- **P-009 · Wrong test header**: DUM-E sent `X-Dume-Test-Prefix` instead of the blueprint's `X-Dume-Test-Run: true`,
+  and the health check sent no headers. Fix: every DUM-E request now carries `X-Dume-Test-Run: true`.
+  - Status: Done (2026-12-08) · Roadmap: steps 5, 6
+- **P-010 · Jarvis route names are guesses**: DUM-E uses `/qa` (blueprint says `/ask`) and creates test items
+  directly, while the blueprint wants checks sent as sentences through `/chat` first. Map the real routes in
+  `config.yaml` once Stage 0 exists.
+  - Status: Open · Roadmap: steps 17, 18
+- **P-011 · Do `status` branch commits keep schedules alive?**: patrol results go to a separate `status`
+  branch (main is PR-only). Not sure this counts as activity for the 60-day rule (P-002), so the
+  watchdog also re-enables the schedules. Confirm in February 2027.
+  - Status: Open (covered by the watchdog) · Roadmap: step 14
+- **P-012 · Android build and limits checks not in the patrol yet**: built (steps 10, 11) but `run_patrol.py`
+  doesn't call them, so they don't show in `latest_status.json`. Fix: limits run every patrol; Android build
+  runs in live mode once `android_build.repo` is set in `config.yaml` (Gate A).
+  - Status: Done (2026-12-08) · Roadmap: step 14
