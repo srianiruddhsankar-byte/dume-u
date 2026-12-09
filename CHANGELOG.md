@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-09
+- Steps 23 and 24: `u/models.py` (free-model order, allowlist aware) and `u/safe_rules.py` (safe-fix allowlist,
+  kill switch, cooldown, escalate). Decisions only, no actions yet. Model names still placeholders (P-008). 79 tests pass.
 - Step 22: mistake inbox `dume/mistake_inbox.py` turns inbox items into regression tests (fake Jarvis inbox
   added to tests). 70 tests pass. Real inbox waits for Gate A.
 - Step 21: U action log `u/action_log.py` (`logs/u_actions.jsonl`, plain fix reports in `reports/u/`: what broke,
