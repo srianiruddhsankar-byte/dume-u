@@ -5,10 +5,12 @@ Audit 2026-12-08: Antigravity added stub files (no working code) for `u/`, `brid
 `bridge/notifier.py`, `bridge/status_publisher.py`. Steps stay open until really built.
 
 ## 2. U (mechanic)
-- [ ] 19. U safety rails first: `u/` blocked from `dume/**`, `u/rollback_guard.py`,
+- [x] 19. U safety rails first: `u/` blocked from `dume/**`, `u/rollback_guard.py`,
        `bridge/key_metadata.json`, `.github/workflows/**` (CI check fails any PR that touches them);
        kill switch (`paused: true` stops all U jobs). (U-001, U-007)
-       Note: `u/rollback_guard.py` exists as a stub; the CI block is not built.
+       Built: `u/safety.py` (protected list also covers `config.yaml`, `.gitleaks.toml` and the guard itself;
+       missing or broken config counts as paused) + `u/guard_check.py`, run by the `u-guard` CI job on
+       every PR from a `u/` branch. 58 tests pass.
 - [ ] 20. Sir: `JARVIS_PR_TOKEN` fine-grained token, Jarvis repo only, Contents + Pull requests,
        no admin, no merge bypass; Jarvis `main` protected so only Sir merges. (U-008)
 - [ ] 21. U action log `logs/u_actions.jsonl` + U report format in `reports/u/`. (U-009)
