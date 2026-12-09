@@ -26,8 +26,11 @@ Audit 2026-12-08: Antigravity added stub files (no working code) for `u/`, `brid
 - [x] 24. Safe rules: switch to a backup model, retry a failed reminder; cooldown per issue. (U-007)
        Built: `u/safe_rules.py` decides only (never acts): safe-rule allowlist, kill switch, per-issue cooldown
        read from `logs/u_actions.jsonl`, backup model from step 23, else escalate. 79 tests pass.
-- [ ] 25. Limit guard: spread work across free models before a limit is hit. (U-006, U-014)
-- [ ] 26. Watch the free AIs: move off a model that gets slow, bad or shut down. (U-013)
+- [x] 25. Limit guard: spread work across free models before a limit is hit. (U-006, U-014)
+       Built: `u/limit_guard.py` (`plan_moves`: advises a move at the warning percent; advice only).
+- [x] 26. Watch the free AIs: move off a model that gets slow, bad or shut down. (U-013)
+       Built: `u/model_watch.py` (verdicts: gone, failing, slow, bad answers; maps to the step 24 safe rules).
+       87 tests pass. Real observations come once the AIs are connected.
 - [ ] 27. Code surgeon: minimal-diff fix on a branch in the Jarvis repo, only the failing file sent. (U-008)
        Stub only: `u/code_surgeon.py`.
 - [ ] 28. Second free AI reviews the fix; DUM-E reruns all tests; max 3 tries, then hand to Claude. (U-008)

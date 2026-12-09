@@ -24,7 +24,7 @@ The blueprint's D-### references mean the matching U-### here.
   - Status: In progress (step 7 built; runs once step 13 is live) · Related: U-001
 - **U-006 · Limit guard**: U spreads work across free models so Sir never hears "ask me in a minute".
   (Sir, 2 Dec 2026)
-  - Status: In progress (step 23 built; step 25 open) · Related: U-001
+  - Status: In progress (steps 23, 25 built; wiring to real AIs open) · Related: U-001
 - **U-007 · U's safe auto-fixes**: switch to a backup model, retry a failed reminder, restart the Dell helper.
   Anything bigger goes to Claude. (Sir, 2 Dec 2026)
   - Status: In progress (steps 19 and 24 built; actions wire up after Gate A) · Related: U-001
@@ -49,7 +49,7 @@ The blueprint's D-### references mean the matching U-### here.
   - Status: Planned (step 30) · Related: U-008
 - **U-013 · Watches the free AIs**: when a free model gets slower, worse or shuts down, U moves Jarvis to another
   before Sir notices. (Sir, 6 Dec 2026)
-  - Status: Planned (step 26) · Related: U-006
+  - Status: In progress (step 26 built; needs real AIs) · Related: U-006
 - **U-014 · Early warnings**: "Groq daily limit 80% used", "Deepgram key expires in a week". Shown as gauges on
   the DUM-E dashboard (U-016), plus an alert before anything runs out. (Sir, 6 Dec 2026)
   - Status: In progress (step 11 built; gauges step 34) · Related: U-006, U-013
