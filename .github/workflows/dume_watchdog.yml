@@ -1,0 +1,40 @@
+name: DUM-E watchdog
+
+# Every hour at :37 (IST :07). Alerts if the patrol has stalled.
+on:
+  schedule:
+    - cron: "37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write   # only to keep the schedules switched on
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # GitHub switches schedules off after 60 days without activity (P-002).
+      # Re-enabling them every hour keeps both running.
+      - name: Keep schedules on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow enable dume_patrol.yml --repo "$GITHUB_REPOSITORY"
+          gh workflow enable dume_watchdog.yml --repo "$GITHUB_REPOSITORY"
+
+      - name: Get the latest status
+        run: |
+          git fetch origin status || true
+          git show origin/status:latest_status.json > latest_status.json 2>/dev/null || true
+
+      # A failed run makes GitHub email Sir.
+      - name: Check the patrol heartbeat
+        run: python -m dume.watchdog latest_status.json

@@ -1,24 +1,33 @@
 # Next
 
 Queued in build order. Start only after the section before is done, or when Sir asks.
+Audit 2026-12-08: Antigravity added stub files (no working code) for `u/`, `bridge/jarvis_pr_client.py`,
+`bridge/notifier.py`, `bridge/status_publisher.py`. Steps stay open until really built.
 
 ## 2. U (mechanic)
 - [ ] 19. U safety rails first: `u/` blocked from `dume/**`, `u/rollback_guard.py`,
        `bridge/key_metadata.json`, `.github/workflows/**` (CI check fails any PR that touches them);
        kill switch (`paused: true` stops all U jobs). (U-001, U-007)
+       Note: `u/rollback_guard.py` exists as a stub; the CI block is not built.
 - [ ] 20. Sir: `JARVIS_PR_TOKEN` fine-grained token, Jarvis repo only, Contents + Pull requests,
        no admin, no merge bypass; Jarvis `main` protected so only Sir merges. (U-008)
 - [ ] 21. U action log `logs/u_actions.jsonl` + U report format in `reports/u/`. (U-009)
 - [ ] 22. Mistake log: pull "that's wrong, Jarvis" cases from the inbox, scrub to placeholders,
        turn each into a test in `dume/tests/generated/`. Needs Gate A. (U-003)
+       Partly done: `dume/mistake_compiler.py` (scrub + turn into test) with tests. Still open: the inbox.
 - [ ] 23. `bridge/models.json` free-model order (Jarvis only accepts models on its own allowlist). (U-006)
+       Partly done: file exists, but model names are placeholders (P-008).
 - [ ] 24. Safe rules: switch to a backup model, retry a failed reminder; cooldown per issue. (U-007)
+       Stub only: `u/safe_rules.py` (cooldown check only).
 - [ ] 25. Limit guard: spread work across free models before a limit is hit. (U-006, U-014)
 - [ ] 26. Watch the free AIs: move off a model that gets slow, bad or shut down. (U-013)
 - [ ] 27. Code surgeon: minimal-diff fix on a branch in the Jarvis repo, only the failing file sent. (U-008)
+       Stub only: `u/code_surgeon.py`.
 - [ ] 28. Second free AI reviews the fix; DUM-E reruns all tests; max 3 tries, then hand to Claude. (U-008)
 - [ ] 29. Fix PR with a plain end report; Sir merges or bins it. U never merges. (U-008, U-009)
+       Stub only: `bridge/jarvis_pr_client.py`.
 - [ ] 30. Auto undo: if health drops after a merge, U opens a revert PR and alerts Sir. (U-012)
+       Stub only: `u/rollback_guard.py`.
 - [ ] 31. Proactive suggestions: faster model, slow tool, repeated ask; suggestions only. (U-018)
 - [ ] 32. Four weekly changelogs in `updates/` (Jarvis, DUM-E, U, fixes). (U-015)
 
@@ -29,6 +38,7 @@ Queued in build order. Start only after the section before is done, or when Sir 
 - [ ] 35. Installable PWA (`manifest.json`, `sw.js`) + Sir: VAPID keys into GitHub Secrets. (U-016, P-005)
 - [ ] 36. `bridge/notifier.py`: Web Push from Actions on PASS to FAIL and recovery only, 6 h cooldown;
        check-ins, breakages and fix suggestions (fixes run only after Sir approves). (U-016, U-018)
+       Stub only: `bridge/notifier.py`, written for ntfy, not Web Push (P-006).
 - [ ] 37. Outside watcher: free uptime service checks `latest_status.json` is fresh. (U-016, P-001)
 - [ ] 38. Kill switch button on the dashboard (safe way to flip `paused`, decided then). (U-016)
 - [ ] 39. Morning systems check line for Jarvis's brief. Needs Gate A and Sir's OK. (U-004)
@@ -40,3 +50,4 @@ Queued in build order. Start only after the section before is done, or when Sir 
 
 ## On hold
 - U-017 Security checks go to EDITH (after DUM-E and U; EDITH can only watch, alert and press the kill switch).
+- U-019 DUM-E that learns by itself (on hold: DUM-E stays AI-free; revisit after U is live).
