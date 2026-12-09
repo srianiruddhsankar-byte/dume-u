@@ -1,0 +1,40 @@
+{
+  "dume_heartbeat": {
+    "last_run_at": "2026-12-09T09:35:11+05:30",
+    "dume_self_ok": true,
+    "next_expected_before": "2026-12-09T14:05:11+05:30"
+  },
+  "overall_status": "GREEN",
+  "morning_line": "All systems green, Sir.",
+  "weekly_reliability_pct": 100.0,
+  "last_week_reliability_pct": null,
+  "checks": {
+    "cleanup": {
+      "ok": true,
+      "latency_ms": 0
+    },
+    "api_reachable": {
+      "ok": true,
+      "latency_ms": 0
+    },
+    "reminders": {
+      "ok": true,
+      "latency_ms": 0
+    },
+    "calendar": {
+      "ok": true,
+      "latency_ms": 0
+    },
+    "notes": {
+      "ok": true,
+      "latency_ms": 0
+    },
+    "quick_qa": {
+      "ok": true,
+      "latency_ms": 0
+    },
+    "limits": {
+      "ok": true
+    }
+  }
+}
