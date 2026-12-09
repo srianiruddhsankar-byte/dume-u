@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-09
+- Step 22: mistake inbox `dume/mistake_inbox.py` turns inbox items into regression tests (fake Jarvis inbox
+  added to tests). 70 tests pass. Real inbox waits for Gate A.
 - Step 21: U action log `u/action_log.py` (`logs/u_actions.jsonl`, plain fix reports in `reports/u/`: what broke,
   where, what changed, reviewer, tests, tries). Sanitized, path-guarded. 64 tests pass.
 - Step 19: U safety rails. `u/safety.py` kill switch (`paused: true`, or a missing config, stops all U jobs)

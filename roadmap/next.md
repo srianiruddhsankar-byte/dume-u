@@ -16,9 +16,10 @@ Audit 2026-12-08: Antigravity added stub files (no working code) for `u/`, `brid
 - [x] 21. U action log `logs/u_actions.jsonl` + U report format in `reports/u/`. (U-009)
        Built: `u/action_log.py` (`log_action`, `read_log`, `FixReport`, `write_fix_report`); everything sanitized,
        writes checked by the step 19 guard, logging still works while paused. 64 tests pass.
-- [ ] 22. Mistake log: pull "that's wrong, Jarvis" cases from the inbox, scrub to placeholders,
-       turn each into a test in `dume/tests/generated/`. Needs Gate A. (U-003)
-       Partly done: `dume/mistake_compiler.py` (scrub + turn into test) with tests. Still open: the inbox.
+- [x] 22. Mistake log: pull "that's wrong, Jarvis" cases from the inbox, scrub to placeholders,
+       turn each into a test in `dume/tests/generated/`. Real inbox needs Gate A. (U-003)
+       Built: `dume/mistake_inbox.py` (fetch, skip bad items, scrub, compile, mark done) tested against the
+       fake Jarvis inbox; route names in `config.yaml` `routes` (guesses until Stage 0, P-010). 70 tests pass.
 - [ ] 23. `bridge/models.json` free-model order (Jarvis only accepts models on its own allowlist). (U-006)
        Partly done: file exists, but model names are placeholders (P-008).
 - [ ] 24. Safe rules: switch to a backup model, retry a failed reminder; cooldown per issue. (U-007)
