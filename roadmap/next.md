@@ -38,8 +38,10 @@ Audit 2026-12-08: Antigravity added stub files (no working code) for `u/`, `brid
 - [x] 28. Second free AI reviews the fix; DUM-E reruns all tests; max 3 tries, then hand to Claude. (U-008)
        Built in the same module: reviewer must APPROVE, tests must pass, reasons feed the next try, max 3 then
        `escalated`. 96 tests pass. Real AIs plug in after the AI setup step.
-- [ ] 29. Fix PR with a plain end report; Sir merges or bins it. U never merges. (U-008, U-009)
-       Stub only: `bridge/jarvis_pr_client.py`.
+- [x] 29. Fix PR with a plain end report; Sir merges or bins it. U never merges. (U-008, U-009)
+       Built: `bridge/jarvis_pr_client.py` (new `u/` branch, write files, open PR; no merge call exists; token
+       from `JARVIS_PR_TOKEN`, never logged) + `u/fix_pipeline.py` (kill switch, cooldown, surgeon, report, log,
+       PR). Tested with a fake GitHub. 108 tests pass. Real use needs step 20's token and Gate A.
 - [ ] 30. Auto undo: if health drops after a merge, U opens a revert PR and alerts Sir. (U-012)
        Stub only: `u/rollback_guard.py`.
 - [ ] 31. Proactive suggestions: faster model, slow tool, repeated ask; suggestions only. (U-018)
