@@ -13,7 +13,9 @@ Audit 2026-12-08: Antigravity added stub files (no working code) for `u/`, `brid
        every PR from a `u/` branch. 58 tests pass.
 - [ ] 20. Sir: `JARVIS_PR_TOKEN` fine-grained token, Jarvis repo only, Contents + Pull requests,
        no admin, no merge bypass; Jarvis `main` protected so only Sir merges. (U-008)
-- [ ] 21. U action log `logs/u_actions.jsonl` + U report format in `reports/u/`. (U-009)
+- [x] 21. U action log `logs/u_actions.jsonl` + U report format in `reports/u/`. (U-009)
+       Built: `u/action_log.py` (`log_action`, `read_log`, `FixReport`, `write_fix_report`); everything sanitized,
+       writes checked by the step 19 guard, logging still works while paused. 64 tests pass.
 - [ ] 22. Mistake log: pull "that's wrong, Jarvis" cases from the inbox, scrub to placeholders,
        turn each into a test in `dume/tests/generated/`. Needs Gate A. (U-003)
        Partly done: `dume/mistake_compiler.py` (scrub + turn into test) with tests. Still open: the inbox.
