@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-09
+- Step 29: fix PR client `bridge/jarvis_pr_client.py` and full flow `u/fix_pipeline.py` (report always written;
+  only approved, tested fixes become PRs; U cannot merge). Fake GitHub only. 108 tests pass.
 - Steps 27 and 28: code surgeon `u/code_surgeon.py` (one failing file in, small diff out, second AI reviews, tests
   rerun, max 3 tries then escalate). Tested with fake AIs only. 96 tests pass.
 - Steps 25 and 26: `u/limit_guard.py` (advises moving to the next free model before a limit) and
