@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-09
+- Step 21: U action log `u/action_log.py` (`logs/u_actions.jsonl`, plain fix reports in `reports/u/`: what broke,
+  where, what changed, reviewer, tests, tries). Sanitized, path-guarded. 64 tests pass.
 - Step 19: U safety rails. `u/safety.py` kill switch (`paused: true`, or a missing config, stops all U jobs)
   and protected paths (`dume/**`, U's own guard and rollback files, key dates, `config.yaml`, workflows).
   New `u-guard` CI job fails any PR from a `u/` branch that touches them. 58 tests pass.
