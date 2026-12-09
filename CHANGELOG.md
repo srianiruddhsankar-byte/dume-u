@@ -5,6 +5,10 @@
   and protected paths (`dume/**`, U's own guard and rollback files, key dates, `config.yaml`, workflows).
   New `u-guard` CI job fails any PR from a `u/` branch that touches them. 58 tests pass.
 
+## 2026-12-09
+- Step 3: Sir protected `main` (PR required, tests + secret scan must pass). First patrol ran GREEN on GitHub.
+  Phase 1 is done up to Gate A.
+
 ## 2026-12-08
 - Steps 14 and 15: watchdog (`dume/watchdog.py`, hourly `dume_watchdog.yml`, keeps schedules on), weekly
   score + 30-day pruning (`dume/weekly_digest.py`), limits check in every patrol (P-012). 37 tests pass.
