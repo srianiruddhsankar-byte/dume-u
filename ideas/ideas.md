@@ -27,7 +27,7 @@ The blueprint's D-### references mean the matching U-### here.
   - Status: Planned (steps 23, 25) · Related: U-001
 - **U-007 · U's safe auto-fixes**: switch to a backup model, retry a failed reminder, restart the Dell helper.
   Anything bigger goes to Claude. (Sir, 2 Dec 2026)
-  - Status: Planned (steps 19, 24) · Related: U-001
+  - Status: In progress (step 19 safety rails built; step 24 open) · Related: U-001
 - **U-008 · DUM-E and U fix pipeline**: DUM-E is separate from Jarvis (so it still works if Jarvis breaks) and
   tests him through the live site like Sir does. Flow: DUM-E finds the mistake and where it is, U writes a fix
   on a separate branch (free coding model, e.g. Gemini), a second free AI reviews it (e.g. Qwen), DUM-E reruns all

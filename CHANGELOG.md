@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-09
+- Step 19: U safety rails. `u/safety.py` kill switch (`paused: true`, or a missing config, stops all U jobs)
+  and protected paths (`dume/**`, U's own guard and rollback files, key dates, `config.yaml`, workflows).
+  New `u-guard` CI job fails any PR from a `u/` branch that touches them. 58 tests pass.
+
 ## 2026-12-08
 - Steps 14 and 15: watchdog (`dume/watchdog.py`, hourly `dume_watchdog.yml`, keeps schedules on), weekly
   score + 30-day pruning (`dume/weekly_digest.py`), limits check in every patrol (P-012). 37 tests pass.
