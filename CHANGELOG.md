@@ -1,6 +1,9 @@
 # Changelog
 
 ## 2026-12-09
+- Steps 31 and 32: proactive suggestions `u/suggestions.py` (suggestions only) and four weekly changelogs
+  `u/changelogs.py`. Removed the unused changelog stub from `bridge/status_publisher.py`. 119 tests pass.
+  U section (steps 19-32) now built against fakes; going live waits for step 20, the AI keys and Gate A.
 - Step 30: auto undo `u/rollback_guard.py` (spots a health drop after a merge, opens a revert PR for Sir).
   PR client can now delete files and refuses any merge route. Fake GitHub only. 114 tests pass.
 - Step 29: fix PR client `bridge/jarvis_pr_client.py` and full flow `u/fix_pipeline.py` (report always written;
