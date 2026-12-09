@@ -38,7 +38,7 @@ class PullRequestSpec:
     base_branch: str
     title: str
     body: str
-    files: Mapping[str, str] = field(default_factory=dict)  # path -> new full text
+    files: Mapping[str, str | None] = field(default_factory=dict)  # path -> new full text, None = delete
 
 
 def _default_requester(method: str, url: str, **kwargs: Any) -> Any:
@@ -61,14 +61,13 @@ def validate_spec(spec: PullRequestSpec) -> None:
         raise PullRequestError("Repo must look like owner/name.")
 
 
-def open_pull_request(
-    spec: PullRequestSpec,
+def github_caller(
+    repo: str,
     token_env: str = "JARVIS_PR_TOKEN",
     http_request: Requester | None = None,
     environ: Mapping[str, str] | None = None,
-) -> str:
-    """Create the branch, write the files, open the PR and return its URL."""
-    validate_spec(spec)
+) -> Callable[..., Any]:
+    """A small ``call(method, path, ok, **kwargs)`` helper for one repo. Token stays inside."""
     token = (environ if environ is not None else os.environ).get(token_env, "")
     if not token:
         raise PullRequestError(f"Token variable {token_env} is not set.")
@@ -78,9 +77,10 @@ def open_pull_request(
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
     }
-    repo = spec.repo
 
     def call(method: str, path: str, ok: tuple[int, ...], **kwargs: Any) -> Any:
+        if "merge" in path.split("?")[0].split("/"):
+            raise PullRequestError("U has no merge access.")
         try:
             response = send(method, f"{API}/repos/{repo}/{path}", headers=headers, **kwargs)
         except Exception as exc:
@@ -89,17 +89,31 @@ def open_pull_request(
             raise PullRequestError(f"GitHub answered HTTP {response.status_code} for {method} {path.split('?')[0]}.")
         return response
 
+    return call
+
+
+def open_pull_request(
+    spec: PullRequestSpec,
+    token_env: str = "JARVIS_PR_TOKEN",
+    http_request: Requester | None = None,
+    environ: Mapping[str, str] | None = None,
+) -> str:
+    """Create the branch, write the files, open the PR and return its URL."""
+    validate_spec(spec)
+    call = github_caller(spec.repo, token_env, http_request, environ)
+
     base = call("GET", f"git/ref/heads/{spec.base_branch}", (200,)).json()
     call("POST", "git/refs", (201,), json={"ref": f"refs/heads/{spec.head_branch}", "sha": base["object"]["sha"]})
     for path, text in spec.files.items():
         existing = call("GET", f"contents/{path}?ref={spec.head_branch}", (200, 404))
-        payload: dict[str, Any] = {
-            "message": sanitize(f"U fix: {spec.title}"),
-            "content": base64.b64encode(text.encode("utf-8")).decode("ascii"),
-            "branch": spec.head_branch,
-        }
+        payload: dict[str, Any] = {"message": sanitize(f"U fix: {spec.title}"), "branch": spec.head_branch}
         if existing.status_code == 200:
             payload["sha"] = existing.json()["sha"]
+        if text is None:
+            if existing.status_code == 200:
+                call("DELETE", f"contents/{path}", (200,), json=payload)
+            continue
+        payload["content"] = base64.b64encode(text.encode("utf-8")).decode("ascii")
         call("PUT", f"contents/{path}", (200, 201), json=payload)
     pr = call(
         "POST",

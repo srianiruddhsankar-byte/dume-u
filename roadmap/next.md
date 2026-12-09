@@ -42,8 +42,10 @@ Audit 2026-12-08: Antigravity added stub files (no working code) for `u/`, `brid
        Built: `bridge/jarvis_pr_client.py` (new `u/` branch, write files, open PR; no merge call exists; token
        from `JARVIS_PR_TOKEN`, never logged) + `u/fix_pipeline.py` (kill switch, cooldown, surgeon, report, log,
        PR). Tested with a fake GitHub. 108 tests pass. Real use needs step 20's token and Gate A.
-- [ ] 30. Auto undo: if health drops after a merge, U opens a revert PR and alerts Sir. (U-012)
-       Stub only: `u/rollback_guard.py`.
+- [x] 30. Auto undo: if health drops after a merge, U opens a revert PR and alerts Sir. (U-012)
+       Built: `u/rollback_guard.py` (health drop = GREEN before merge, then RED or two non-GREEN runs in the
+       window) opens a `u/revert-...` PR that restores the old files; the GitHub helper refuses any merge route.
+       Alert to Sir comes with push alerts (step 36); until then it is in the U log. 114 tests pass.
 - [ ] 31. Proactive suggestions: faster model, slow tool, repeated ask; suggestions only. (U-018)
 - [ ] 32. Four weekly changelogs in `updates/` (Jarvis, DUM-E, U, fixes). (U-015)
 

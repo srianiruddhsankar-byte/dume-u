@@ -46,7 +46,7 @@ The blueprint's D-### references mean the matching U-### here.
   - Status: Done (step 15; weekly score in `updates/weekly_health.json`) · Related: U-002, U-009
 - **U-012 · Auto undo**: if a merged fix breaks something, DUM-E notices and U undoes it automatically.
   (Sir, 6 Dec 2026)
-  - Status: Planned (step 30) · Related: U-008
+  - Status: Built against fakes (step 30); alert to Sir with step 36 · Related: U-008
 - **U-013 · Watches the free AIs**: when a free model gets slower, worse or shuts down, U moves Jarvis to another
   before Sir notices. (Sir, 6 Dec 2026)
   - Status: In progress (step 26 built; needs real AIs) · Related: U-006
