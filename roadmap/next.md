@@ -20,10 +20,12 @@ Audit 2026-12-08: Antigravity added stub files (no working code) for `u/`, `brid
        turn each into a test in `dume/tests/generated/`. Real inbox needs Gate A. (U-003)
        Built: `dume/mistake_inbox.py` (fetch, skip bad items, scrub, compile, mark done) tested against the
        fake Jarvis inbox; route names in `config.yaml` `routes` (guesses until Stage 0, P-010). 70 tests pass.
-- [ ] 23. `bridge/models.json` free-model order (Jarvis only accepts models on its own allowlist). (U-006)
-       Partly done: file exists, but model names are placeholders (P-008).
-- [ ] 24. Safe rules: switch to a backup model, retry a failed reminder; cooldown per issue. (U-007)
-       Stub only: `u/safe_rules.py` (cooldown check only).
+- [x] 23. `bridge/models.json` free-model order (Jarvis only accepts models on its own allowlist). (U-006)
+       Built: `u/models.py` (validates the file, `pick_model` by role, skips disabled, off-allowlist and
+       used-up models). Model names are still placeholders until Sir picks real ones (P-008).
+- [x] 24. Safe rules: switch to a backup model, retry a failed reminder; cooldown per issue. (U-007)
+       Built: `u/safe_rules.py` decides only (never acts): safe-rule allowlist, kill switch, per-issue cooldown
+       read from `logs/u_actions.jsonl`, backup model from step 23, else escalate. 79 tests pass.
 - [ ] 25. Limit guard: spread work across free models before a limit is hit. (U-006, U-014)
 - [ ] 26. Watch the free AIs: move off a model that gets slow, bad or shut down. (U-013)
 - [ ] 27. Code surgeon: minimal-diff fix on a branch in the Jarvis repo, only the failing file sent. (U-008)
