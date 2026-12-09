@@ -16,7 +16,7 @@ The blueprint's D-### references mean the matching U-### here.
   - Status: In progress (steps 6-15 built; live checks after Gate A) · Related: U-001
 - **U-003 · Mistake log becomes tests**: when Sir says "that's wrong, Jarvis", DUM-E saves it and the mistake
   becomes a test so it doesn't happen again. (Sir, 2 Dec 2026)
-  - Status: In progress (step 22; compiler built, inbox open) · Related: U-001, I-115
+  - Status: In progress (step 22 built against the fake inbox; real inbox after Gate A) · Related: U-001, I-115
 - **U-004 · Morning systems check**: one line in the morning brief: "All systems green, Sir" or "Email is down,
   U is on it". (Sir, 2 Dec 2026)
   - Status: Planned (step 39) · Related: U-001

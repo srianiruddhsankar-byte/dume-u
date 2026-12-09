@@ -50,3 +50,8 @@ notifications:
   provider: ntfy
   topic_env: DUME_NTFY_TOPIC
   server_url: https://ntfy.sh
+
+# Jarvis route names. Guesses until Stage 0 exists (P-010); defaults live in the code.
+routes:
+  mistake_inbox: /mistakes/inbox
+  mistake_done: /mistakes/{id}/done

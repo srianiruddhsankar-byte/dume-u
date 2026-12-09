@@ -33,6 +33,8 @@ class FakeJarvis:
     qa_answer: str = "OK"
     items: dict[str, dict[str, str]] = field(default_factory=dict)
     calls: list[tuple[str, str]] = field(default_factory=list)
+    mistakes: list[dict[str, str]] = field(default_factory=list)  # the mistake inbox
+    done_mistakes: list[str] = field(default_factory=list)
     _next_id: int = 1
 
     def __call__(self, method: str, url: str, **kwargs: Any) -> FakeResponse:
@@ -56,6 +58,12 @@ class FakeJarvis:
             for key in stale:
                 del self.items[key]
             return FakeResponse(200, {"deleted": len(stale)})
+        if method == "GET" and path == "/mistakes/inbox":
+            return FakeResponse(200, {"mistakes": list(self.mistakes)})
+        if method == "POST" and len(parts) == 3 and parts[0] == "mistakes" and parts[2] == "done":
+            self.done_mistakes.append(parts[1])
+            self.mistakes = [m for m in self.mistakes if m.get("id") != parts[1]]
+            return FakeResponse(200)
         if method == "POST" and path == "/qa":
             return FakeResponse(200, {"answer": self.qa_answer})
         if parts[0] in RESOURCES and len(parts) == 1 and method == "POST":
