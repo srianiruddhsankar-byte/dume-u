@@ -46,8 +46,12 @@ Audit 2026-12-08: Antigravity added stub files (no working code) for `u/`, `brid
        Built: `u/rollback_guard.py` (health drop = GREEN before merge, then RED or two non-GREEN runs in the
        window) opens a `u/revert-...` PR that restores the old files; the GitHub helper refuses any merge route.
        Alert to Sir comes with push alerts (step 36); until then it is in the U log. 114 tests pass.
-- [ ] 31. Proactive suggestions: faster model, slow tool, repeated ask; suggestions only. (U-018)
-- [ ] 32. Four weekly changelogs in `updates/` (Jarvis, DUM-E, U, fixes). (U-015)
+- [x] 31. Proactive suggestions: faster model, slow tool, repeated ask; suggestions only. (U-018)
+       Built: `u/suggestions.py` (faster model, slow tool, repeated ask) writes `updates/u_suggestions.json`.
+       Suggestions only; push alerts for them come with step 36.
+- [x] 32. Four weekly changelogs in `updates/` (Jarvis, DUM-E, U, fixes). (U-015)
+       Built: `u/changelogs.py` (four files `updates/changelog_*.md` from DUM-E and U logs; Jarvis list is
+       passed in). Not scheduled yet: a U job runs it once U goes live after Gate A. 119 tests pass.
 
 ## 3. PWA dashboard with push alerts
 - [ ] 33. Read-only dashboard on GitHub Pages: status, health %, reports, changelogs. Sanitized,

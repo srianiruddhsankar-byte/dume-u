@@ -162,10 +162,3 @@ def publish_status_report(
 
     return {"status": status_path, "log": log_path, "report": report_path}
 
-
-def publish_weekly_changelog(
-    summary: str,
-    output_dir: Path = Path("updates"),
-) -> Path:
-    """Write a weekly plain-English changelog entry (step 32)."""
-    raise NotImplementedError("Weekly changelog publishing not implemented yet.")

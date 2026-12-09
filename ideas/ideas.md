@@ -55,7 +55,7 @@ The blueprint's D-### references mean the matching U-### here.
   - Status: In progress (step 11 built; gauges step 34) · Related: U-006, U-013
 - **U-015 · Four changelogs**: Jarvis, DUM-E, U, and one for the fixes DUM-E and U made. Plain English, written
   weekly. Part of the full log (U-009). (Sir, 6 Dec 2026)
-  - Status: Planned (step 32) · Related: U-009
+  - Status: Built (step 32; scheduled once U goes live) · Related: U-009
 - **U-016 · Their own home, separate from Jarvis**: a private website (dashboard with status, gauges, reports,
   changelogs and a chat box to talk to DUM-E and U) plus alerts through a separate free push app (e.g. ntfy).
   Never through Jarvis, so they still work and can warn Sir if Jarvis breaks or is taken over. (Sir, 6 Dec 2026)
@@ -67,7 +67,7 @@ The blueprint's D-### references mean the matching U-### here.
 - **U-018 · Proactive suggestions**: DUM-E and U don't only fix what breaks. They suggest improvements and updates
   before anything goes wrong (a faster free model, a slow tool, a repeated ask that could become a shortcut).
   (Sir, 6 Dec 2026)
-  - Status: Planned (steps 31, 36) · Related: U-001, U-014
+  - Status: In progress (step 31 built; alerts in step 36) · Related: U-001, U-014
 - **U-019 · DUM-E that learns by itself**: could DUM-E be machine learning and improve on its own? For now no:
   the safety rules keep DUM-E AI-free so it stays a fixed, trustworthy referee. Learning happens through
   mistake tests (U-003), U's suggestions (U-018) and the weekly score. Revisit after U is live. (Sir, 8 Dec 2026)
