@@ -31,9 +31,13 @@ Audit 2026-12-08: Antigravity added stub files (no working code) for `u/`, `brid
 - [x] 26. Watch the free AIs: move off a model that gets slow, bad or shut down. (U-013)
        Built: `u/model_watch.py` (verdicts: gone, failing, slow, bad answers; maps to the step 24 safe rules).
        87 tests pass. Real observations come once the AIs are connected.
-- [ ] 27. Code surgeon: minimal-diff fix on a branch in the Jarvis repo, only the failing file sent. (U-008)
-       Stub only: `u/code_surgeon.py`.
-- [ ] 28. Second free AI reviews the fix; DUM-E reruns all tests; max 3 tries, then hand to Claude. (U-008)
+- [x] 27. Code surgeon: minimal-diff fix on a branch in the Jarvis repo, only the failing file sent. (U-008)
+       Built: `u/code_surgeon.py` loop for one failing file: only that file + failure summary go to the coder,
+       diff must be under 40 changed lines, protected paths refused. AI and test runner are plugged in as
+       functions, so it is tested with fakes only.
+- [x] 28. Second free AI reviews the fix; DUM-E reruns all tests; max 3 tries, then hand to Claude. (U-008)
+       Built in the same module: reviewer must APPROVE, tests must pass, reasons feed the next try, max 3 then
+       `escalated`. 96 tests pass. Real AIs plug in after the AI setup step.
 - [ ] 29. Fix PR with a plain end report; Sir merges or bins it. U never merges. (U-008, U-009)
        Stub only: `bridge/jarvis_pr_client.py`.
 - [ ] 30. Auto undo: if health drops after a merge, U opens a revert PR and alerts Sir. (U-012)

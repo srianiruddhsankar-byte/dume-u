@@ -33,7 +33,7 @@ The blueprint's D-### references mean the matching U-### here.
   on a separate branch (free coding model, e.g. Gemini), a second free AI reviews it (e.g. Qwen), DUM-E reruns all
   tests plus the failed check. A failure goes back to U, up to 3 tries, then it goes to Claude. Passing fixes open
   a PR that Sir checks and merges or bins. (Sir, 6 Dec 2026)
-  - Status: Planned (steps 27-29) · Related: U-001, U-007, U-009
+  - Status: In progress (steps 27, 28 built; 29 open) · Related: U-001, U-007, U-009
 - **U-009 · Full log and end report**: everything DUM-E and U do is logged (a log file in the repo plus the PR
   history). Each fix PR ends with a plain report: what broke, where, what U changed, who reviewed it, test results,
   how many tries. Jarvis can read out a short version on "status report". (Sir, 6 Dec 2026)

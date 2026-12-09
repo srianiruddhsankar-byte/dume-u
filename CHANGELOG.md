@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-09
+- Steps 27 and 28: code surgeon `u/code_surgeon.py` (one failing file in, small diff out, second AI reviews, tests
+  rerun, max 3 tries then escalate). Tested with fake AIs only. 96 tests pass.
 - Steps 25 and 26: `u/limit_guard.py` (advises moving to the next free model before a limit) and
   `u/model_watch.py` (flags gone, failing, slow or bad-answer models). Advice only. 87 tests pass.
 - Steps 23 and 24: `u/models.py` (free-model order, allowlist aware) and `u/safe_rules.py` (safe-fix allowlist,
