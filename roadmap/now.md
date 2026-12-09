@@ -14,8 +14,10 @@ Audit 2026-12-08: steps 4 and 6-11 were built in Antigravity (code + 17 passing 
       bodies or tracebacks) with tests. Everything written to the repo goes through it. (U-009)
       Partly done: shared `dume/sanitize.py` (`sanitize()`, names from `DUME_PRIVATE_NAMES` become "Sir")
       with tests, `.gitleaks.toml`, gitleaks job in `ci.yml`.
-- [ ] 3. Sir: protect `main` (PRs only, CI must pass) and add GitHub Secrets by name
+- [x] 3. Sir: protect `main` (PRs only, CI must pass) and add GitHub Secrets by name
       (`JARVIS_API_URL`, `DUME_TEST_API_KEY`). No values in Git, ever. (U-001)
+      Done 2026-12-09: ruleset `protect main` is active (PR required, `tests` + `secret-scan` must pass,
+      no force push, no delete). The secret names are added at Gate A (step 16), not before.
 - [x] 4. `dume/self_health.py`: checks secrets exist, `config.yaml` parses, outbound HTTPS works. (U-001)
 - [x] 5. Fake Jarvis for tests: a small mock of the Stage 0 test routes, so DUM-E is fully tested
       without touching the real Jarvis. (U-001)
