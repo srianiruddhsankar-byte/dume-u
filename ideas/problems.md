@@ -4,7 +4,7 @@ Known problems to solve, from the blueprint. Next free: P-013.
 
 - **P-001 · Scheduled runs can be late or stop**: GitHub cron runs can be delayed, and a stalled DUM-E
   would go unnoticed. Fix: watchdog with a 4.5 h grace, plus an outside uptime watcher.
-  - Status: Watchdog built (step 14); outside watcher still open · Roadmap: steps 14, 37
+  - Status: Done (watchdog step 14; outside watcher step 37, live once Sir adds `DUME_HEARTBEAT_URL`) · Roadmap: steps 14, 37
 - **P-002 · GitHub turns off schedules after 60 days without activity**: Fix: DUM-E's regular sanitized
   commits keep the repo active; the watchdog alerts if schedules stop.
   - Status: Built (step 14: watchdog re-enables both schedules hourly); confirm after 60 days · Roadmap: step 14
