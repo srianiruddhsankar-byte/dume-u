@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-10
+- Step 32a: free AI clients `bridge/ai_clients.py` for Gemini, Groq and OpenRouter (U-020). Keys only from
+  `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`; backup model on failure; plugs into the code surgeon.
+  Fake HTTP only. 130 tests pass.
+
 ## 2026-12-09
 - Steps 31 and 32: proactive suggestions `u/suggestions.py` (suggestions only) and four weekly changelogs
   `u/changelogs.py`. Removed the unused changelog stub from `bridge/status_publisher.py`. 119 tests pass.

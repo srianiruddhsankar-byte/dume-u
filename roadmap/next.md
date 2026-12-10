@@ -52,6 +52,10 @@ Audit 2026-12-08: Antigravity added stub files (no working code) for `u/`, `brid
 - [x] 32. Four weekly changelogs in `updates/` (Jarvis, DUM-E, U, fixes). (U-015)
        Built: `u/changelogs.py` (four files `updates/changelog_*.md` from DUM-E and U logs; Jarvis list is
        passed in). Not scheduled yet: a U job runs it once U goes live after Gate A. 119 tests pass.
+- [x] 32a. AI clients: Gemini, Groq and OpenRouter callers for the code surgeon, keys from Secrets only. (U-020)
+       Built: `bridge/ai_clients.py` (`ask` one model, `ModelCaller` picks by role and moves to a backup model on
+       failure; errors carry no key or reply body). Fake HTTP only; 130 tests pass. Live use needs the keys,
+       real model names (P-008) and Gate A.
 
 ## 3. PWA dashboard with push alerts
 - [ ] 33. Read-only dashboard on GitHub Pages: status, health %, reports, changelogs. Sanitized,
