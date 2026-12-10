@@ -58,8 +58,12 @@ Audit 2026-12-08: Antigravity added stub files (no working code) for `u/`, `brid
        real model names (P-008) and Gate A.
 
 ## 3. PWA dashboard with push alerts
-- [ ] 33. Read-only dashboard on GitHub Pages: status, health %, reports, changelogs. Sanitized,
+- [x] 33. Read-only dashboard on GitHub Pages: status, health %, reports, changelogs. Sanitized,
        shows "Sir" only on the device. (U-016)
+       Built: `dashboard/` (home + Jarvis, DUM-E and U pages, report viewer; Sir's robot images) and
+       `dashboard_pages.yml`. Reads the public `status` branch and `main` files at load; GET only, no keys,
+       fetched text never becomes HTML; a name typed on the device stays in that browser. 136 tests pass.
+       Sir: turn on Pages once (Settings, Pages, Source: GitHub Actions).
 - [ ] 34. Gauges for limits and expiring keys. (U-014)
 - [ ] 35. Installable PWA (`manifest.json`, `sw.js`) + Sir: VAPID keys into GitHub Secrets. (U-016, P-005)
 - [ ] 36. `bridge/notifier.py`: Web Push from Actions on PASS to FAIL and recovery only, 6 h cooldown;
