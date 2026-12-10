@@ -61,6 +61,13 @@ jobs:
           git commit -m "DUM-E patrol results" || exit 0
           git push origin status
 
+      # Step 37: tell the outside watcher (Healthchecks.io) DUM-E is alive. Runs only after the
+      # results were saved; pings only if latest_status.json is fresh. No ping = email to Sir.
+      - name: Ping outside watcher
+        env:
+          DUME_HEARTBEAT_URL: ${{ secrets.DUME_HEARTBEAT_URL }}
+        run: python -m dume.outside_watcher status-data/latest_status.json
+
       # RED fails the run, so GitHub's own failure email alerts Sir (backup to Web Push).
       - name: Alert if RED
         if: steps.patrol.outcome == 'failure'

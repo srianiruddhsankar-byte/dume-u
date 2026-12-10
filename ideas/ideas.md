@@ -60,7 +60,7 @@ The blueprint's D-### references mean the matching U-### here.
 - **U-016 · Their own home, separate from Jarvis**: a private website (dashboard with status, gauges, reports,
   changelogs and a chat box to talk to DUM-E and U) plus alerts through free Web Push to the installed dashboard app (Sir chose this over ntfy).
   Never through Jarvis, so they still work and can warn Sir if Jarvis breaks or is taken over. (Sir, 6 Dec 2026)
-  - Status: In progress (dashboard and push alerts built in steps 33-36; steps 37-38, 42 next) · Related: U-001, U-009
+  - Status: In progress (dashboard, push alerts and outside watcher built in steps 33-37; steps 38, 42 next) · Related: U-001, U-009
 - **U-017 · Security checks go to EDITH**: a separate guard (I-137) so nobody checks their own work. EDITH watches
   Jarvis, DUM-E and U for leaked keys, odd logins, strange actions and risky code in fixes, and reports on the
   same dashboard. (Sir, 6 Dec 2026)

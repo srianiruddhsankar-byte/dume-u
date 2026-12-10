@@ -83,7 +83,12 @@ Audit 2026-12-08: Antigravity added stub files (no working code) for `u/`, `brid
        breaks the patrol. State in `logs/notify_state.json` on the status branch. 158 tests pass.
 - [ ] 36a. Push U's own alerts (undo PRs, fixes waiting for approval, escalations) through the notifier once
        U jobs run after Gate A. (U-012, U-018)
-- [ ] 37. Outside watcher: free uptime service checks `latest_status.json` is fresh. (U-016, P-001)
+- [x] 37. Outside watcher: free uptime service checks `latest_status.json` is fresh. (U-016, P-001)
+       Built: `dume/outside_watcher.py`; patrol pings Healthchecks.io (free) after saving results, only if
+       `latest_status.json` is fresh. No ping in 5 h = email to Sir. Silent until the `DUME_HEARTBEAT_URL`
+       secret exists. 165 tests pass.
+- [ ] 37a. Sir: Healthchecks.io account, one check (period 4 h, grace 1 h), ping link into the
+       `DUME_HEARTBEAT_URL` secret. (P-001)
 - [ ] 38. Kill switch button on the dashboard (safe way to flip `paused`, decided then). (U-016)
 - [ ] 39. Morning systems check line for Jarvis's brief. Needs Gate A and Sir's OK. (U-004)
 

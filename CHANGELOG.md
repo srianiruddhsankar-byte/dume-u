@@ -1,6 +1,10 @@
 # Changelog
 
 ## 2026-12-10
+- Step 37: outside watcher (`dume/outside_watcher.py`, P-001, U-016). After each patrol saves its results, it
+  pings a free Healthchecks.io check, but only if `latest_status.json` is fresh. If GitHub or the patrol stalls,
+  no ping arrives and Healthchecks.io emails Sir. Ping link only in the `DUME_HEARTBEAT_URL` secret (https
+  hc-ping.com links only, never printed); silent until it exists. 165 tests pass.
 - Step 36: Web Push alerts from the patrol (`bridge/notifier.py`, U-016, U-018). Alerts when a check breaks
   or recovers (6 h cooldown per check), one daily check-in after 08:00 IST and each new U suggestion
   (nothing runs until Sir approves). Silent until the `VAPID_PRIVATE_KEY` and `WEB_PUSH_SUBSCRIPTIONS` secrets

@@ -58,3 +58,9 @@ notifications:
 routes:
   mistake_inbox: /mistakes/inbox
   mistake_done: /mistakes/{id}/done
+
+# Outside watcher (step 37, P-001): Healthchecks.io free plan. The ping link lives only in the
+# DUME_HEARTBEAT_URL secret. Set the check to period 4 hours, grace 1 hour.
+outside_watcher:
+  provider: healthchecks.io
+  url_env: DUME_HEARTBEAT_URL
