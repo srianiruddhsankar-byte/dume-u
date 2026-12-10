@@ -42,7 +42,7 @@ Audit 2026-12-08: steps 4 and 6-11 were built in Antigravity (code + 17 passing 
        Built: `dume/run_patrol.py` + `dume_patrol.yml` (every 4 h at :17 IST; results go to a `status` branch
        so `main` stays PR-only; RED fails the run so GitHub emails Sir). `jarvis_mode: fake` in config.
 - [x] 14. `dume_watchdog.yml`: alert if the last run is older than 4.5 h; crash alert on patrol
-       failure (GitHub's own failure email until push alerts exist); keep-alive commits. (P-001, P-002)
+       failure (GitHub's failure email, plus Web Push alerts since step 36); keep-alive commits. (P-001, P-002)
        Built: `dume/watchdog.py` + hourly `dume_watchdog.yml`; it also re-enables both schedules (P-002).
        Patrol now also runs the limits check, and the Android build check in live mode (P-012).
 - [x] 15. Weekly digest: weekly health score in `updates/weekly_health.json` + 30-day pruning of

@@ -1,6 +1,10 @@
 # Changelog
 
 ## 2026-12-10
+- Step 36: Web Push alerts from the patrol (`bridge/notifier.py`, U-016, U-018). Alerts when a check breaks
+  or recovers (6 h cooldown per check), one daily check-in after 08:00 IST and each new U suggestion
+  (nothing runs until Sir approves). Silent until the `VAPID_PRIVATE_KEY` and `WEB_PUSH_SUBSCRIPTIONS` secrets
+  exist; a push failure never breaks the patrol. New dependency `pywebpush`. 158 tests pass.
 - Step 35: the dashboard installs as an app (U-016). `manifest.json`, icons, `sw.js` (opens offline, never caches
   status data), "Turn on alerts" button for Web Push and push alerts shown by the app. Web Push chosen over
   ntfy (P-006); iPad Home Screen hint (P-005). Public push key from repo variable `VAPID_PUBLIC_KEY`.
