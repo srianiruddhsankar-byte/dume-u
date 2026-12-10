@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://raw.githubusercontent.com https://api.github.com; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>DUM-E & U console</title>
+<meta name="claude:search" content="Read-only status console for the DUM-E watchdog and U mechanic. Shows overall health, the latest patrol checks, Jarvis latency, run reports, pending fix PRs and the weekly changelogs, in a dark industrial panel style.">
+<meta name="theme-color" content="#11161b">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><img src="img/logo.png" alt=""><span>DUM-E &amp; U</span></a>
+  <nav>
+    <a href="#home">Home</a><a href="#jarvis">Jarvis</a><a href="#dume">DUM-E</a><a href="#u">U</a>
+  </nav>
+  <div class="status-pill" id="pill">Loading</div>
+  <div class="ring" id="ring" title="Weekly health"><span id="ring-num">--</span><small>health</small></div>
+</header>
+<main id="view" aria-live="polite"><p class="muted">Loading the latest patrol...</p></main>
+<footer>
+  <span id="updated">Not loaded yet</span>
+  <button id="refresh" type="button">Refresh</button>
+  <label for="name">Name on this device</label>
+  <input id="name" maxlength="24" placeholder="Sir" autocomplete="off">
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

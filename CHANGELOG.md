@@ -1,6 +1,9 @@
 # Changelog
 
 ## 2026-12-10
+- Step 33: read-only dashboard in `dashboard/` (home, Jarvis, DUM-E and U pages, run reports, changelogs, pending
+  U PRs) published by `dashboard_pages.yml` to GitHub Pages. GET only from public sanitized files; the name
+  shown instead of "Sir" stays on the device. 136 tests pass.
 - Step 32a: free AI clients `bridge/ai_clients.py` for Gemini, Groq and OpenRouter (U-020). Keys only from
   `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`; backup model on failure; plugs into the code surgeon.
   Fake HTTP only. 130 tests pass.
