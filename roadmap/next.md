@@ -64,7 +64,11 @@ Audit 2026-12-08: Antigravity added stub files (no working code) for `u/`, `brid
        `dashboard_pages.yml`. Reads the public `status` branch and `main` files at load; GET only, no keys,
        fetched text never becomes HTML; a name typed on the device stays in that browser. 136 tests pass.
        Sir: turn on Pages once (Settings, Pages, Source: GitHub Actions).
-- [ ] 34. Gauges for limits and expiring keys. (U-014)
+- [x] 34. Gauges for limits and expiring keys. (U-014)
+       Built: the patrol publishes quota percents and key days left in `latest_status.json` (`limits`, no env
+       var names); the home page has a box strip (health gauge, free AI quotas, key expiry gauge, latency,
+       pending PR) and alerts at 80% use or 7 days before a key date. 141 tests pass.
+- [ ] 34a. Feed real daily usage counts into the quota gauges once U is live. (P-014)
 - [ ] 35. Installable PWA (`manifest.json`, `sw.js`) + Sir: VAPID keys into GitHub Secrets. (U-016, P-005)
 - [ ] 36. `bridge/notifier.py`: Web Push from Actions on PASS to FAIL and recovery only, 6 h cooldown;
        check-ins, breakages and fix suggestions (fixes run only after Sir approves). (U-016, U-018)

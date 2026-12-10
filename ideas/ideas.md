@@ -52,7 +52,8 @@ The blueprint's D-### references mean the matching U-### here.
   - Status: In progress (step 26 built; needs real AIs) · Related: U-006
 - **U-014 · Early warnings**: "Groq daily limit 80% used", "Deepgram key expires in a week". Shown as gauges on
   the DUM-E dashboard (U-016), plus an alert before anything runs out. (Sir, 6 Dec 2026)
-  - Status: In progress (step 11 built; gauges step 34) · Related: U-006, U-013
+  - Status: Done (steps 11 and 34; dashboard gauges and alerts. Push alerts come with step 36; live usage
+    numbers wait on P-014) · Related: U-006, U-013
 - **U-015 · Four changelogs**: Jarvis, DUM-E, U, and one for the fixes DUM-E and U made. Plain English, written
   weekly. Part of the full log (U-009). (Sir, 6 Dec 2026)
   - Status: Built (step 32; scheduled once U goes live) · Related: U-009

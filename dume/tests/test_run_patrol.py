@@ -43,3 +43,17 @@ def test_live_mode_without_secrets_is_red_and_never_calls_out(tmp_path: Path) ->
         sleep_fn=lambda _s: None, self_http_get=lambda _u, _t: _Ok(),
     )
     assert status == "RED"
+
+
+def test_patrol_publishes_gauge_numbers_without_env_var_names(tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    run_patrol(
+        out, config_path="config.yaml", environ={}, now=NOW,
+        sleep_fn=lambda _s: None, self_http_get=lambda _u, _t: _Ok(),
+    )
+    limits = json.loads((out / "latest_status.json").read_text())["limits"]
+    assert {q["model"] for q in limits["quotas"]} >= {"groq-free-fallback"}
+    assert {k["name"] for k in limits["keys"]} == {"groq_api_key", "github_pr_token"}
+    assert limits["warning_percent"] == 80
+    text = (out / "latest_status.json").read_text()
+    assert "GROQ_API_KEY" not in text and "env_var" not in text

@@ -41,3 +41,7 @@ Known problems to solve, from the blueprint. Next free: P-013.
   doesn't call them, so they don't show in `latest_status.json`. Fix: limits run every patrol; Android build
   runs in live mode once `android_build.repo` is set in `config.yaml` (Gate A).
   - Status: Done (2026-12-08) · Roadmap: step 14
+- **P-014 · Quota gauges have no real usage numbers yet**: the AI clients count calls only in memory and
+  `bridge/models.json` has no daily counts, so the quota gauges say "No use yet". Fix once U is live: U saves
+  its daily call counts (counts only) where the patrol can read them.
+  - Status: Open · Roadmap: step 34a

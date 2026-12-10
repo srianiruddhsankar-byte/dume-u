@@ -48,6 +48,23 @@ main{padding:16px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(saf
 .spark .base{stroke:var(--edge);stroke-width:1}
 .bar{height:8px;background:var(--edge);border-radius:4px;overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;background:var(--green)}
+.bar i.AMBER{background:var(--amber)}.bar i.RED{background:var(--red)}.bar i.GREY{background:var(--edge)}
+/* step 34: bottom box strip from the concept art (gauge, quotas, keys, latency, pending PR) */
+.boxes{grid-template-columns:repeat(5,minmax(0,1fr))}
+.box{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border-top:3px solid var(--edge)}
+.box h3{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.box .big{margin:6px 0}
+.box .spark{height:48px}
+.box p{margin:6px 0 0}
+.box.pr{border-top-color:var(--orange)}
+.gauge{width:100%;max-width:180px;align-self:center;display:block}
+.gauge path{fill:none;stroke-width:10;stroke-linecap:round}
+.gauge .track{stroke:var(--edge)}
+.gauge .fill{stroke:currentColor}
+.gauge text{fill:var(--ink);font:700 20px Bahnschrift,"DIN Alternate","Arial Narrow",system-ui,sans-serif}
+.quotas li{display:block;padding:6px 0}
+.qline{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.qline span:first-child{overflow-wrap:anywhere}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .tabs button,footer button{font:inherit;font-size:15px;color:var(--ink);background:var(--panel2);border:1px solid var(--edge);border-radius:4px;padding:8px 12px;min-height:40px;cursor:pointer}
 .tabs button.on{border-color:var(--orange);color:var(--orange)}
@@ -63,5 +80,6 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 16px
 footer #updated{margin-right:auto}
 footer input{font:inherit;font-size:16px;width:9em;color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:4px;padding:6px 8px}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(max-width:1100px){.boxes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.home{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.home .jarvis{grid-column:1/-1}.page{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.home{grid-template-columns:minmax(0,1fr)}.bay img{height:160px}.brand{font-size:24px}.ring{width:60px;height:60px}}
+@media(max-width:560px){.boxes{grid-template-columns:repeat(2,minmax(0,1fr))}.boxes .quota{grid-column:1/-1}.home{grid-template-columns:minmax(0,1fr)}.bay img{height:160px}.brand{font-size:24px}.ring{width:60px;height:60px}}

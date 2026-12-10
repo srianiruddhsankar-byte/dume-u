@@ -1,4 +1,4 @@
-// DUM-E & U dashboard (step 33). Read-only: it only GETs public, already sanitized files.
+// DUM-E & U dashboard (steps 33-34). Read-only: it only GETs public, already sanitized files.
 // No keys, no writes, no third-party scripts. Fetched text is always set with textContent.
 {
   'use strict';
@@ -103,6 +103,33 @@
   const latencies = () => (data.runs || []).slice(-30)
     .map(r => r?.checks?.api_reachable?.latency_ms).filter(v => typeof v === 'number');
 
+  // ---------- limits and keys (step 34, U-014) ----------
+  // DUM-E publishes the numbers in latest_status.json "limits". Before the first patrol
+  // that has them, key dates fall back to bridge/key_metadata.json on main.
+  const num = v => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+  function limits() {
+    const pub = data.status?.limits || {};
+    const warn = num(pub.warning_percent) ?? 80;
+    const crit = num(pub.critical_percent) ?? 95;
+    const keyWarn = num(pub.key_warning_days) ?? 7;
+    let keys = Array.isArray(pub.keys) ? pub.keys : null;
+    if (!keys) {
+      keys = (data.keys?.keys || []).map(k => {
+        const t = Date.parse(k?.expires_at);
+        return { name: k?.name, due: t ? k.expires_at : null, days_left: t ? Math.ceil((t - Date.now()) / 864e5) : null,
+          rotation_days: num(k?.rotation_days) };
+      });
+    }
+    const quotas = (Array.isArray(pub.quotas) ? pub.quotas : []).map(q => ({
+      model: String(q?.model || 'model'), role: String(q?.role || ''), used: num(q?.used_percent), limit: num(q?.daily_limit) }));
+    keys = keys.map(k => ({ name: String(k?.name || 'key'), due: k?.due || null, days: num(k?.days_left), window: num(k?.rotation_days) }))
+      .sort((a, b) => (a.days ?? 1e9) - (b.days ?? 1e9));
+    return { warn, crit, keyWarn, quotas, keys };
+  }
+  const quotaCode = (used, L) => (used === null ? 'GREY' : used >= L.crit ? 'RED' : used >= L.warn ? 'AMBER' : 'GREEN');
+  const keyCode = (days, L) => (days === null ? 'GREY' : days <= 0 ? 'RED' : days <= L.keyWarn ? 'AMBER' : 'GREEN');
+  const daysText = d => (d === null ? 'No date set' : d < 0 ? `${-d} day${d === -1 ? '' : 's'} overdue` : d === 0 ? 'Due today' : `${d} day${d === 1 ? '' : 's'} left`);
+
   function alerts() {
     const list = [];
     if (late()) list.push(['AMBER', `DUM-E has not reported since ${when(data.status.dume_heartbeat.last_run_at)}.`]);
@@ -111,6 +138,9 @@
     const red = (data.runs || []).filter(r => r.overall_status === 'RED' && Date.parse(r.run_at) > week).length;
     if (red) list.push(['AMBER', `${red} red run${red > 1 ? 's' : ''} in the last 7 days.`]);
     if (configFlag('paused') === 'true') list.push(['AMBER', 'Kill switch is on: U is paused.']);
+    const L = limits();
+    for (const q of L.quotas) if (q.used !== null && q.used >= L.warn) list.push([quotaCode(q.used, L), `${q.model} daily limit ${q.used}% used.`]);
+    for (const k of L.keys) if (k.days !== null && k.days <= L.keyWarn) list.push([keyCode(k.days, L), `${nice(k.name)}: ${daysText(k.days).toLowerCase()}.`]);
     return list;
   }
 
@@ -140,6 +170,83 @@
       svg.append(line);
     }
     return svg;
+  }
+
+  // Half-circle gauge. pct 0-100 fills the arc; colour comes from the status code.
+  function gauge(pct, code, center, label) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'gauge ' + code);
+    svg.setAttribute('viewBox', '0 0 120 70');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', label);
+    const arc = cls => {
+      const p = document.createElementNS(ns, 'path');
+      p.setAttribute('d', 'M10 62 A50 50 0 0 1 110 62');
+      p.setAttribute('pathLength', '100');
+      p.setAttribute('class', cls);
+      return p;
+    };
+    const fill = arc('fill');
+    const v = Math.max(0, Math.min(100, pct || 0));
+    fill.setAttribute('stroke-dasharray', `${v} 100`);
+    const text = document.createElementNS(ns, 'text');
+    for (const [k, val] of Object.entries({ x: 60, y: 58, 'text-anchor': 'middle' })) text.setAttribute(k, val);
+    text.textContent = center;
+    svg.append(arc('track'), ...(v > 0 ? [fill] : []), text);
+    return svg;
+  }
+
+  const box = (title, cls, ...kids) => h('section', { class: 'panel box ' + (cls || '') }, h('h3', null, title), ...kids);
+
+  function healthBox() {
+    const pct = num(data.status?.weekly_reliability_pct);
+    const code = pct === null ? 'GREY' : pct >= 95 ? 'GREEN' : pct >= 80 ? 'AMBER' : 'RED';
+    return box('Health', '', gauge(pct, code, pct === null ? '--' : `${Math.round(pct)}%`, 'Weekly health'),
+      h('p', { class: 'muted small' }, 'Green patrols this week.'));
+  }
+
+  function quotaRows(L) {
+    if (!L.quotas.length) return h('p', { class: 'muted small' }, 'Shows after the next patrol.');
+    return h('ul', { class: 'rows quotas' }, L.quotas.map(q => {
+      const code = quotaCode(q.used, L);
+      const bar = h('div', { class: 'bar' }, (() => { const i = h('i', { class: code }); i.style.width = `${q.used ?? 0}%`; return i; })());
+      return h('li', null, h('div', { class: 'q' },
+        h('div', { class: 'qline' }, h('span', null, q.model), h('span', { class: 'v ' + code }, q.used === null ? 'No use yet' : `${q.used}%`)), bar));
+    }));
+  }
+
+  function quotaBox() {
+    const L = limits();
+    return box('Free AI quotas', 'quota', quotaRows(L), h('p', { class: 'muted small' }, `Today. Warns at ${L.warn}%.`));
+  }
+
+  function keyBox() {
+    const L = limits();
+    const first = L.keys.find(k => k.days !== null);
+    if (!first) {
+      return box('Key expiry', '', gauge(0, 'GREY', '--', 'No key dates set'),
+        h('p', { class: 'muted small' }, L.keys.length ? `${L.keys.length} key${L.keys.length === 1 ? '' : 's'}, no dates set yet.` : 'No keys listed.'));
+    }
+    const pct = first.window ? (100 * Math.max(0, first.days)) / first.window : first.days > 30 ? 100 : (100 * Math.max(0, first.days)) / 30;
+    const code = keyCode(first.days, L);
+    return box('Key expiry', '', gauge(pct, code, first.days < 0 ? 'Late' : `${first.days}d`, `${nice(first.name)}: ${daysText(first.days)}`),
+      h('p', { class: 'small' }, h('span', { class: 'dot ' + code }), `${nice(first.name)}: ${daysText(first.days).toLowerCase()}`));
+  }
+
+  function latencyBox() {
+    const vals = latencies();
+    const last = vals.length ? vals[vals.length - 1] : null;
+    const warnMs = Number(configFlag('  warning_ms')) || 2500;
+    const code = last === null ? 'GREY' : last >= warnMs ? 'AMBER' : 'GREEN';
+    return box('Latency', '', h('div', { class: 'big ' + code }, last === null ? '--' : `${last} ms`), spark(vals),
+      h('p', { class: 'muted small' }, `Jarvis. Slow above ${warnMs} ms.`));
+  }
+
+  function prBox() {
+    const n = uPrs().length;
+    return h('a', { class: 'panel box' + (n ? ' pr' : ''), href: '#u' }, h('h3', null, 'Pending PR'),
+      h('div', { class: 'big' }, String(n)), h('p', { class: 'muted small' }, n ? 'Waiting for Sir to approve.' : 'Nothing to approve.'));
   }
 
   function jarvisPanel(big) {
@@ -203,6 +310,7 @@
         bay('u', 'U', 'img/u.png', paused ? 'Paused' : 'Standing by',
           [`${uPrs().length} fix PR${uPrs().length === 1 ? '' : 's'} waiting · ${sugg} suggestion${sugg === 1 ? '' : 's'}`, 'Fixes run only after Sir approves']),
         jarvisPanel(false)),
+      h('div', { class: 'grid boxes' }, healthBox(), quotaBox(), keyBox(), latencyBox(), prBox()),
       h('div', { class: 'grid lists' }, alertsPanel(), reportsPanel(5), prPanel()),
       h('div', { class: 'grid', id: 'cl' }, changelogPanel()),
     ];
@@ -216,13 +324,8 @@
 
   function jarvisPage() {
     const build = data.status?.checks?.android_build;
-    const keys = data.keys?.keys || [];
-    const keyRows = keys.map(k => {
-      const t = Date.parse(k.expires_at);
-      const days = t ? Math.ceil((t - Date.now()) / 864e5) : null;
-      return row(nice(String(k.name || 'key')), days === null ? 'No date set' : `${days} days left`,
-        days === null ? 'GREY' : days < 14 ? 'RED' : days < 30 ? 'AMBER' : 'GREEN');
-    });
+    const L = limits();
+    const keyRows = L.keys.map(k => row(nice(k.name), daysText(k.days), keyCode(k.days, L)));
     return h('div', { class: 'grid page' },
       hero('Jarvis', null, 'Watched by DUM-E. Jarvis can never contact DUM-E or U.'),
       h('div', { class: 'cols' },
@@ -271,6 +374,7 @@
         panel('Fix suggestions', '', rows(sugg.map(s => h('li', null, h('span', null, s.text || ''), h('span', { class: 'v muted' }, s.evidence || '')))),
           h('p', { class: 'muted small' }, data.sugg?.note || 'Suggestions only. Nothing runs until Sir approves.')),
         prPanel(),
+        panel('Free AI quotas', '', quotaRows(limits()), h('p', { class: 'muted small' }, 'U moves to the next free model before a limit runs out.')),
         panel('Recent U actions', '', rows(acts.map(a => row(`${a.action || ''}: ${a.detail || ''}`, a.outcome || '', a.outcome === 'failed' ? 'RED' : 'GREY')))),
         changelogPanel(['u', 'fixes'])));
   }

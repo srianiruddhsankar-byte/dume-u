@@ -84,6 +84,17 @@ def estimate_usage_percent(used_count: int, daily_limit: int) -> float:
     return clamp_percent((used_count / daily_limit) * 100.0)
 
 
+def entry_usage_percent(entry: Mapping[str, Any]) -> float | None:
+    """Usage percent for one model entry, or None when nothing is known yet."""
+    if isinstance(entry.get("usage_percent"), (int, float)):
+        return clamp_percent(float(entry["usage_percent"]))
+    if isinstance(entry.get("headers"), Mapping):
+        return parse_groq_rate_limit_headers(entry["headers"])
+    if "used_today" in entry and "daily_limit" in entry:
+        return estimate_usage_percent(int(entry["used_today"]), int(entry["daily_limit"]))
+    return None
+
+
 def check_usage_limits(
     models_config: list[dict[str, Any]],
     warning_percent: int = 80,
@@ -96,17 +107,7 @@ def check_usage_limits(
             continue
 
         provider = str(entry.get("provider") or entry.get("id") or "unknown")
-        usage_pct: float | None = None
-
-        if isinstance(entry.get("usage_percent"), (int, float)):
-            usage_pct = clamp_percent(float(entry["usage_percent"]))
-        elif isinstance(entry.get("headers"), Mapping):
-            usage_pct = parse_groq_rate_limit_headers(entry["headers"])
-        elif "used_today" in entry and "daily_limit" in entry:
-            usage_pct = estimate_usage_percent(
-                int(entry["used_today"]),
-                int(entry["daily_limit"]),
-            )
+        usage_pct = entry_usage_percent(entry)
 
         if usage_pct is None:
             continue
@@ -150,6 +151,62 @@ def _parse_iso_date(value: Any) -> date | None:
         return None
 
 
+def key_due_date(entry: Mapping[str, Any]) -> date | None:
+    """Rotation or expiry date of one key entry (dates only, never the key)."""
+    created_on = _parse_iso_date(entry.get("created_on"))
+    rotate_days = entry.get("rotate_after_days", entry.get("rotation_days"))
+    if created_on is not None and isinstance(rotate_days, int) and rotate_days > 0:
+        return created_on + timedelta(days=rotate_days)
+    return _parse_iso_date(entry.get("expires_at"))
+
+
+def gauge_summary(
+    models_config: list[dict[str, Any]],
+    key_metadata: list[dict[str, Any]],
+    today: date,
+    warning_percent: int = 80,
+    critical_percent: int = 95,
+    key_warning_days: int = 7,
+) -> dict[str, Any]:
+    """Numbers for the dashboard gauges (step 34, U-014): quota use and key days left.
+
+    Only ids, counts, percentages and dates go in. Never env var names or values.
+    """
+    quotas = []
+    for entry in models_config:
+        if entry.get("enabled") is False:
+            continue
+        quotas.append(
+            {
+                "model": str(entry.get("id") or "unknown"),
+                "provider": str(entry.get("provider") or "unknown"),
+                "role": str(entry.get("role") or ""),
+                "daily_limit": int(entry.get("daily_limit") or 0),
+                "used_percent": entry_usage_percent(entry),
+            }
+        )
+    keys = []
+    for entry in key_metadata:
+        due = key_due_date(entry)
+        rotate_days = entry.get("rotate_after_days", entry.get("rotation_days"))
+        keys.append(
+            {
+                "name": str(entry.get("name") or "unnamed_key"),
+                "provider": str(entry.get("provider") or "unknown"),
+                "due": due.isoformat() if due else None,
+                "days_left": (due - today).days if due else None,
+                "rotation_days": rotate_days if isinstance(rotate_days, int) and rotate_days > 0 else None,
+            }
+        )
+    return {
+        "quotas": quotas,
+        "keys": keys,
+        "warning_percent": warning_percent,
+        "critical_percent": critical_percent,
+        "key_warning_days": key_warning_days,
+    }
+
+
 def check_key_expirations(
     key_metadata: list[dict[str, Any]],
     warning_days: int = 7,
@@ -168,14 +225,7 @@ def check_key_expirations(
         provider = str(entry.get("provider") or "unknown")
         key_name = str(entry.get("name") or "unnamed_key")
 
-        due_date: date | None = None
-        created_on = _parse_iso_date(entry.get("created_on"))
-        rotate_days = entry.get("rotate_after_days", entry.get("rotation_days"))
-        if created_on is not None and isinstance(rotate_days, int) and rotate_days > 0:
-            due_date = created_on + timedelta(days=rotate_days)
-        else:
-            due_date = _parse_iso_date(entry.get("expires_at"))
-
+        due_date = key_due_date(entry)
         if due_date is None:
             continue
 
