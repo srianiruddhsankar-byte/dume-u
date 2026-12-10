@@ -27,6 +27,7 @@ from dume.limits_checker import (
     check_android_build_status,
     check_key_expirations,
     check_usage_limits,
+    gauge_summary,
     load_key_metadata,
 )
 from dume.self_health import check_self_health
@@ -37,6 +38,27 @@ FAKE_BASE_URL = "https://jarvis.example.invalid"
 LIVE_SECRETS = ("JARVIS_API_URL", "DUME_TEST_API_KEY")
 
 
+def _load_models(base_dir: Path) -> list[dict[str, Any]]:
+    models_path = base_dir / "bridge" / "models.json"
+    if not models_path.is_file():
+        return []
+    models = json.loads(models_path.read_text(encoding="utf-8")).get("models", [])
+    return models if isinstance(models, list) else []
+
+
+def limits_for_gauges(config: Mapping[str, Any], base_dir: Path, today: date) -> dict[str, Any]:
+    """Quota and key-date numbers published for the dashboard gauges (step 34)."""
+    limits_cfg = config.get("limits_warning") or {}
+    return gauge_summary(
+        _load_models(base_dir),
+        load_key_metadata(base_dir / "bridge" / "key_metadata.json"),
+        today,
+        warning_percent=int(limits_cfg.get("usage_warning_percent", 80)),
+        critical_percent=int(limits_cfg.get("usage_critical_percent", 95)),
+        key_warning_days=int(limits_cfg.get("key_expiry_warning_days", 7)),
+    )
+
+
 def check_limits(config: Mapping[str, Any], base_dir: Path, today: date) -> InspectionResult:
     """Quota and key-expiry warnings (no secrets read, only dates and counts)."""
     limits_cfg = config.get("limits_warning") or {}
@@ -45,9 +67,8 @@ def check_limits(config: Mapping[str, Any], base_dir: Path, today: date) -> Insp
         warning_days=int(limits_cfg.get("key_expiry_warning_days", 7)),
         reference_date=today,
     )
-    models_path = base_dir / "bridge" / "models.json"
-    if models_path.is_file():
-        models = json.loads(models_path.read_text(encoding="utf-8")).get("models", [])
+    models = _load_models(base_dir)
+    if models:
         warnings += check_usage_limits(
             models,
             warning_percent=int(limits_cfg.get("usage_warning_percent", 80)),
@@ -121,7 +142,13 @@ def run_patrol(
         if android is not None:
             results.append(android)
 
-    paths = publish_status_report(results, base_dir=out_dir, now=moment, self_ok=self_report.healthy)
+    paths = publish_status_report(
+        results,
+        base_dir=out_dir,
+        now=moment,
+        self_ok=self_report.healthy,
+        limits=limits_for_gauges(config, base_dir, moment.date()),
+    )
 
     keep_days = int((config.get("retention") or {}).get("reports_days", 30))
     prune_old_files(out_dir, moment, keep_days=keep_days)

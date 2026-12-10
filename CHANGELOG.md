@@ -1,6 +1,10 @@
 # Changelog
 
 ## 2026-12-10
+- Step 34: dashboard gauges for limits and expiring keys (U-014). Patrol now publishes quota percents and key
+  days left (`limits` in `latest_status.json`, dates and counts only); home page gets a bottom box strip
+  (health, free AI quotas, key expiry, latency, pending PR) and alerts for 80% use or a key date within
+  7 days. Real usage counts wait for U (P-014). 141 tests pass.
 - Step 33: read-only dashboard in `dashboard/` (home, Jarvis, DUM-E and U pages, run reports, changelogs, pending
   U PRs) published by `dashboard_pages.yml` to GitHub Pages. GET only from public sanitized files; the name
   shown instead of "Sir" stays on the device. 136 tests pass.
