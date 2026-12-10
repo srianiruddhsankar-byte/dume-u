@@ -25,7 +25,7 @@ Known problems to solve, from the blueprint. Next free: P-013.
 - **P-008 · Placeholder model names**: `bridge/models.json` uses made-up IDs (`gemini-free-coder`,
   `qwen-free-reviewer`, `groq-free-fallback`). Swap in real free model IDs from Jarvis's allowlist.
   `key_metadata.json` had a made-up expiry date too; set to null until real keys exist (step 20).
-  - Status: Open (selection logic built in step 23; names still need Sir) · Roadmap: step 23
+  - Status: Open (selection logic built in step 23, AI clients in step 32a; names still need Sir) · Roadmap: steps 23, 32a
 - **P-009 · Wrong test header**: DUM-E sent `X-Dume-Test-Prefix` instead of the blueprint's `X-Dume-Test-Run: true`,
   and the health check sent no headers. Fix: every DUM-E request now carries `X-Dume-Test-Run: true`.
   - Status: Done (2026-12-08) · Roadmap: steps 5, 6

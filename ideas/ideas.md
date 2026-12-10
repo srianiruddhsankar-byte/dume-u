@@ -1,6 +1,6 @@
 # DUM-E and U ideas (U-xxx)
 
-Moved from the Jarvis repo (were I-153..I-161 there, then D-001..D-018). IDs are permanent; next free: U-020.
+Moved from the Jarvis repo (were I-153..I-161 there, then D-001..D-018). IDs are permanent; next free: U-021.
 The blueprint's D-### references mean the matching U-### here.
 
 - **U-001 · DUM-E and U: the feedback loop that keeps Jarvis evolving**: two helper bots behind Jarvis (Jarvis
@@ -72,3 +72,7 @@ The blueprint's D-### references mean the matching U-### here.
   the safety rules keep DUM-E AI-free so it stays a fixed, trustworthy referee. Learning happens through
   mistake tests (U-003), U's suggestions (U-018) and the weekly score. Revisit after U is live. (Sir, 8 Dec 2026)
   - Status: On hold (conflicts with the no-AI-in-DUM-E rule) · Related: U-003, U-018
+- **U-020 · Connect U to the free AIs**: one small client for Gemini, Groq and OpenRouter (Qwen), keys only from
+  GitHub Secrets by name, plugged into the code surgeon as coder and reviewer, moving to a backup model if one
+  fails. (Sir, 10 Dec 2026: build the next step while the keys are set up)
+  - Status: Done (step 32a; goes live once the keys, real model names (P-008) and Gate A are in place) · Related: U-006, U-008
