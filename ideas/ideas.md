@@ -46,13 +46,13 @@ The blueprint's D-### references mean the matching U-### here.
   - Status: Done (step 15; weekly score in `updates/weekly_health.json`) · Related: U-002, U-009
 - **U-012 · Auto undo**: if a merged fix breaks something, DUM-E notices and U undoes it automatically.
   (Sir, 6 Dec 2026)
-  - Status: Built against fakes (step 30); alert to Sir with step 36 · Related: U-008
+  - Status: Built against fakes (step 30); push alert ready (step 36), hooked up in step 36a · Related: U-008
 - **U-013 · Watches the free AIs**: when a free model gets slower, worse or shuts down, U moves Jarvis to another
   before Sir notices. (Sir, 6 Dec 2026)
   - Status: In progress (step 26 built; needs real AIs) · Related: U-006
 - **U-014 · Early warnings**: "Groq daily limit 80% used", "Deepgram key expires in a week". Shown as gauges on
   the DUM-E dashboard (U-016), plus an alert before anything runs out. (Sir, 6 Dec 2026)
-  - Status: Done (steps 11 and 34; dashboard gauges and alerts. Push alerts come with step 36; live usage
+  - Status: Done (steps 11, 34 and 36; dashboard gauges, alerts and push alerts; live usage
     numbers wait on P-014) · Related: U-006, U-013
 - **U-015 · Four changelogs**: Jarvis, DUM-E, U, and one for the fixes DUM-E and U made. Plain English, written
   weekly. Part of the full log (U-009). (Sir, 6 Dec 2026)
@@ -60,7 +60,7 @@ The blueprint's D-### references mean the matching U-### here.
 - **U-016 · Their own home, separate from Jarvis**: a private website (dashboard with status, gauges, reports,
   changelogs and a chat box to talk to DUM-E and U) plus alerts through free Web Push to the installed dashboard app (Sir chose this over ntfy).
   Never through Jarvis, so they still work and can warn Sir if Jarvis breaks or is taken over. (Sir, 6 Dec 2026)
-  - Status: In progress (dashboard built in steps 33-35; steps 36-38, 42 next) · Related: U-001, U-009
+  - Status: In progress (dashboard and push alerts built in steps 33-36; steps 37-38, 42 next) · Related: U-001, U-009
 - **U-017 · Security checks go to EDITH**: a separate guard (I-137) so nobody checks their own work. EDITH watches
   Jarvis, DUM-E and U for leaked keys, odd logins, strange actions and risky code in fixes, and reports on the
   same dashboard. (Sir, 6 Dec 2026)
@@ -68,7 +68,7 @@ The blueprint's D-### references mean the matching U-### here.
 - **U-018 · Proactive suggestions**: DUM-E and U don't only fix what breaks. They suggest improvements and updates
   before anything goes wrong (a faster free model, a slow tool, a repeated ask that could become a shortcut).
   (Sir, 6 Dec 2026)
-  - Status: In progress (step 31 built; alerts in step 36) · Related: U-001, U-014
+  - Status: In progress (step 31 built; push alerts in step 36; U's own alerts in step 36a) · Related: U-001, U-014
 - **U-019 · DUM-E that learns by itself**: could DUM-E be machine learning and improve on its own? For now no:
   the safety rules keep DUM-E AI-free so it stays a fixed, trustworthy referee. Learning happens through
   mistake tests (U-003), U's suggestions (U-018) and the weekly score. Revisit after U is live. (Sir, 8 Dec 2026)

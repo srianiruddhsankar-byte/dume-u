@@ -45,10 +45,10 @@ Audit 2026-12-08: Antigravity added stub files (no working code) for `u/`, `brid
 - [x] 30. Auto undo: if health drops after a merge, U opens a revert PR and alerts Sir. (U-012)
        Built: `u/rollback_guard.py` (health drop = GREEN before merge, then RED or two non-GREEN runs in the
        window) opens a `u/revert-...` PR that restores the old files; the GitHub helper refuses any merge route.
-       Alert to Sir comes with push alerts (step 36); until then it is in the U log. 114 tests pass.
+       Alert to Sir: notifier ready (step 36), hooked up with U's jobs in step 36a. 114 tests pass.
 - [x] 31. Proactive suggestions: faster model, slow tool, repeated ask; suggestions only. (U-018)
        Built: `u/suggestions.py` (faster model, slow tool, repeated ask) writes `updates/u_suggestions.json`.
-       Suggestions only; push alerts for them come with step 36.
+       Suggestions only; each new one is pushed to Sir (step 36).
 - [x] 32. Four weekly changelogs in `updates/` (Jarvis, DUM-E, U, fixes). (U-015)
        Built: `u/changelogs.py` (four files `updates/changelog_*.md` from DUM-E and U logs; Jarvis list is
        passed in). Not scheduled yet: a U job runs it once U goes live after Gate A. 119 tests pass.
@@ -75,9 +75,14 @@ Audit 2026-12-08: Antigravity added stub files (no working code) for `u/`, `brid
        `VAPID_PUBLIC_KEY` at deploy. 146 tests pass.
 - [ ] 35b. Sir: make VAPID keys, add `VAPID_PUBLIC_KEY` (variable), `VAPID_PRIVATE_KEY` and
        `WEB_PUSH_SUBSCRIPTIONS` (secrets), install the app on each device. (P-006)
-- [ ] 36. `bridge/notifier.py`: Web Push from Actions on PASS to FAIL and recovery only, 6 h cooldown;
+- [x] 36. `bridge/notifier.py`: Web Push from Actions on PASS to FAIL and recovery only, 6 h cooldown;
        check-ins, breakages and fix suggestions (fixes run only after Sir approves). (U-016, U-018)
-       Stub only: `bridge/notifier.py` (Web Push chosen, P-006).
+       Built: the patrol sends alerts when a check breaks or recovers (each check at most once per 6 h),
+       a daily check-in (first patrol after 08:00 IST) and each new U suggestion. Uses `pywebpush` with
+       secrets `VAPID_PRIVATE_KEY` and `WEB_PUSH_SUBSCRIPTIONS`; does nothing until they exist and never
+       breaks the patrol. State in `logs/notify_state.json` on the status branch. 158 tests pass.
+- [ ] 36a. Push U's own alerts (undo PRs, fixes waiting for approval, escalations) through the notifier once
+       U jobs run after Gate A. (U-012, U-018)
 - [ ] 37. Outside watcher: free uptime service checks `latest_status.json` is fresh. (U-016, P-001)
 - [ ] 38. Kill switch button on the dashboard (safe way to flip `paused`, decided then). (U-016)
 - [ ] 39. Morning systems check line for Jarvis's brief. Needs Gate A and Sir's OK. (U-004)

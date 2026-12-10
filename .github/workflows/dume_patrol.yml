@@ -47,6 +47,9 @@ jobs:
           JARVIS_API_URL: ${{ secrets.JARVIS_API_URL }}
           DUME_TEST_API_KEY: ${{ secrets.DUME_TEST_API_KEY }}
           DUME_PRIVATE_NAMES: ${{ secrets.DUME_PRIVATE_NAMES }}
+          # Step 36: Web Push alerts to the dashboard app. Empty until Sir adds them; then alerts start.
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          WEB_PUSH_SUBSCRIPTIONS: ${{ secrets.WEB_PUSH_SUBSCRIPTIONS }}
         run: python -m dume.run_patrol --out status-data
 
       - name: Save sanitized results
@@ -58,7 +61,7 @@ jobs:
           git commit -m "DUM-E patrol results" || exit 0
           git push origin status
 
-      # RED fails the run, so GitHub's own failure email alerts Sir.
+      # RED fails the run, so GitHub's own failure email alerts Sir (backup to Web Push).
       - name: Alert if RED
         if: steps.patrol.outcome == 'failure'
         run: exit 1

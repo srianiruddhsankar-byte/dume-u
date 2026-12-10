@@ -5,7 +5,8 @@ Run with ``python -m dume.run_patrol --out <folder>``.
 Until Gate A (step 16) ``jarvis_mode`` in config.yaml is ``fake``, so every
 check runs against the built-in fake Jarvis and the real Jarvis is never
 touched. ``live`` also needs the ``JARVIS_API_URL`` and ``DUME_TEST_API_KEY``
-secrets. Exit code 1 means RED, so GitHub's own failure email alerts Sir.
+secrets. Exit code 1 means RED, so GitHub's own failure email alerts Sir too.
+Web Push alerts (step 36) go out from ``bridge.notifier`` once the push secrets exist.
 """
 
 import argparse
@@ -16,6 +17,7 @@ import os
 from pathlib import Path
 from typing import Any
 
+from bridge.notifier import notify_after_patrol
 from bridge.status_publisher import publish_status_report
 from dume.inspector import (
     DEFAULT_LATENCY_THRESHOLDS,
@@ -157,6 +159,12 @@ def run_patrol(
     status["weekly_reliability_pct"] = health["weekly_reliability_pct"]
     status["last_week_reliability_pct"] = health["last_week_reliability_pct"]
     paths["status"].write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
+
+    # Step 36: Web Push alerts. A push problem must never break the patrol itself.
+    try:
+        notify_after_patrol(out_dir, env, moment)
+    except Exception as exc:
+        print(f"Push alerts skipped ({type(exc).__name__}).")
     return str(status.get("overall_status", "RED"))
 
 
