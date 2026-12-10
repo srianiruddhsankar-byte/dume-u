@@ -1,6 +1,10 @@
 # Changelog
 
 ## 2026-12-10
+- Step 35: the dashboard installs as an app (U-016). `manifest.json`, icons, `sw.js` (opens offline, never caches
+  status data), "Turn on alerts" button for Web Push and push alerts shown by the app. Web Push chosen over
+  ntfy (P-006); iPad Home Screen hint (P-005). Public push key from repo variable `VAPID_PUBLIC_KEY`.
+  146 tests pass.
 - Step 34: dashboard gauges for limits and expiring keys (U-014). Patrol now publishes quota percents and key
   days left (`limits` in `latest_status.json`, dates and counts only); home page gets a bottom box strip
   (health, free AI quotas, key expiry, latency, pending PR) and alerts for 80% use or a key date within

@@ -69,10 +69,15 @@ Audit 2026-12-08: Antigravity added stub files (no working code) for `u/`, `brid
        var names); the home page has a box strip (health gauge, free AI quotas, key expiry gauge, latency,
        pending PR) and alerts at 80% use or 7 days before a key date. 141 tests pass.
 - [ ] 34a. Feed real daily usage counts into the quota gauges once U is live. (P-014)
-- [ ] 35. Installable PWA (`manifest.json`, `sw.js`) + Sir: VAPID keys into GitHub Secrets. (U-016, P-005)
+- [x] 35. Installable PWA (`manifest.json`, `sw.js`) with Web Push ready. (U-016, P-005, P-006)
+       Built: app icons, offline page shell (status data never cached), "Turn on alerts" button that
+       gives a device code to copy, push alerts shown by `sw.js`. Public key comes from repo variable
+       `VAPID_PUBLIC_KEY` at deploy. 146 tests pass.
+- [ ] 35b. Sir: make VAPID keys, add `VAPID_PUBLIC_KEY` (variable), `VAPID_PRIVATE_KEY` and
+       `WEB_PUSH_SUBSCRIPTIONS` (secrets), install the app on each device. (P-006)
 - [ ] 36. `bridge/notifier.py`: Web Push from Actions on PASS to FAIL and recovery only, 6 h cooldown;
        check-ins, breakages and fix suggestions (fixes run only after Sir approves). (U-016, U-018)
-       Stub only: `bridge/notifier.py`, written for ntfy, not Web Push (P-006).
+       Stub only: `bridge/notifier.py` (Web Push chosen, P-006).
 - [ ] 37. Outside watcher: free uptime service checks `latest_status.json` is fresh. (U-016, P-001)
 - [ ] 38. Kill switch button on the dashboard (safe way to flip `paused`, decided then). (U-016)
 - [ ] 39. Morning systems check line for Jarvis's brief. Needs Gate A and Sir's OK. (U-004)
