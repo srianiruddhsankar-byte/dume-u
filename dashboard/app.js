@@ -1,4 +1,4 @@
-// DUM-E & U dashboard (steps 33-34). Read-only: it only GETs public, already sanitized files.
+// DUM-E & U dashboard (steps 33-35). Read-only: it only GETs public, already sanitized files.
 // No keys, no writes, no third-party scripts. Fetched text is always set with textContent.
 {
   'use strict';
@@ -69,6 +69,9 @@
     data = {};
     settled.forEach((r, i) => { data[names[i]] = r.status === 'fulfilled' ? r.value : null; });
     data.loadedAt = new Date();
+    if (!navigator.onLine && settled.every(r => r.status === 'rejected')) {
+      data.error = 'Offline. Nothing new can be shown. Reconnect and tap Refresh.';
+    }
   }
 
   // ---------- derived facts ----------
@@ -416,6 +419,61 @@
   });
   document.getElementById('refresh').addEventListener('click', refresh);
   window.addEventListener('hashchange', render);
+  window.addEventListener('online', refresh);
   setInterval(refresh, 5 * 60 * 1000);
   refresh();
+
+  // Step 35: install as an app and open offline (only the page's own files are cached).
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+  // Step 35: Web Push alerts (P-006). This only asks the browser for a device code; Sir copies it
+  // into the WEB_PUSH_SUBSCRIPTIONS secret by hand. Nothing is sent anywhere from this page.
+  const alertsBox = document.getElementById('alerts-box');
+  const msg = document.getElementById('alerts-msg');
+  const code = document.getElementById('alerts-code');
+  const copyBtn = document.getElementById('alerts-copy');
+  const tell = text => { alertsBox.hidden = false; msg.textContent = say(text); };
+
+  function keyBytes(b64) {
+    const pad = '='.repeat((4 - b64.length % 4) % 4);
+    const bin = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+    return Uint8Array.from(bin, c => c.charCodeAt(0));
+  }
+
+  async function turnOnAlerts() {
+    const appleDevice = /iPad|iPhone|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document;
+    const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    if (appleDevice && !installed) {
+      tell('On iPad or iPhone, first tap Share, then Add to Home Screen. Open the app from there and tap Turn on alerts again.');
+      return;
+    }
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+      tell('This browser cannot get alerts. Try Chrome on Android or Mac, or the Home Screen app on iPad.');
+      return;
+    }
+    let key = '';
+    try { key = (await get('push.json', 'json')).vapid_public_key || ''; } catch { key = ''; }
+    if (!key) { tell('Alerts are not set up yet: Sir still needs to add the VAPID_PUBLIC_KEY variable.'); return; }
+    if (await Notification.requestPermission() !== 'granted') {
+      tell('Notifications are blocked. Allow them for this app in the device settings, then try again.');
+      return;
+    }
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      const sub = await reg.pushManager.getSubscription()
+        || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(key) });
+      code.value = JSON.stringify(sub);
+      code.hidden = false;
+      copyBtn.hidden = false;
+      tell('Alerts are on for this device. Copy the code below and add it to the WEB_PUSH_SUBSCRIPTIONS secret.');
+    } catch {
+      tell('Could not turn on alerts here. Check the push key, then try again.');
+    }
+  }
+
+  document.getElementById('alerts').addEventListener('click', turnOnAlerts);
+  copyBtn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(code.value); copyBtn.textContent = 'Copied'; }
+    catch { code.select(); }
+  });
 }

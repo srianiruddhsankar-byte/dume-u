@@ -4,11 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://raw.githubusercontent.com https://api.github.com; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'">
 <title>DUM-E & U console</title>
 <meta name="claude:search" content="Read-only status console for the DUM-E watchdog and U mechanic. Shows overall health, the latest patrol checks, Jarvis latency, run reports, pending fix PRs and the weekly changelogs, in a dark industrial panel style.">
 <meta name="theme-color" content="#11161b">
 <link rel="icon" href="img/logo.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="DUM-E &amp; U">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,6 +32,12 @@
   <button id="refresh" type="button">Refresh</button>
   <label for="name">Name on this device</label>
   <input id="name" maxlength="24" placeholder="Sir" autocomplete="off">
+  <button id="alerts" type="button">Turn on alerts</button>
+  <section id="alerts-box" class="alerts-box" hidden>
+    <p id="alerts-msg"></p>
+    <textarea id="alerts-code" rows="4" readonly hidden aria-label="Alert code for this device"></textarea>
+    <button id="alerts-copy" type="button" hidden>Copy code</button>
+  </section>
 </footer>
 <script src="app.js"></script>
 </body>

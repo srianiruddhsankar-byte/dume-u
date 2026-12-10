@@ -14,11 +14,12 @@ Known problems to solve, from the blueprint. Next free: P-013.
   the test key, test tag, cleanup and mistake inbox. Only after Sir says connect.
   - Status: Open · Roadmap: step 17
 - **P-005 · iPad push needs a Home Screen install**: Web Push on iPad only works after the dashboard is
-  added to the Home Screen once.
-  - Status: Open · Roadmap: step 35
+  added to the Home Screen once. Fix: the app is installable and "Turn on alerts" tells iPad users to add
+  it to the Home Screen first.
+  - Status: Done (step 35)
 - **P-006 · Two alert apps planned**: `config.yaml` and the `bridge/notifier.py` stub use ntfy (as in U-016),
-  but the roadmap plans Web Push from the PWA. Sir picks one before step 36.
-  - Status: Open · Roadmap: step 36
+  but the roadmap plans Web Push from the PWA. Sir picked Web Push (no extra app); config and stub switched.
+  - Status: Done (step 35; sending is step 36)
 - **P-007 · No `.gitignore`**: Mac and Python leftovers (`.DS_Store`, `__pycache__`, `.pytest_cache`) would have
   been pushed. Fix: `.gitignore` added (secrets, Python leftovers, Mac files).
   - Status: Done (2026-12-08) · Roadmap: step 1

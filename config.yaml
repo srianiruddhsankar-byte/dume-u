@@ -46,10 +46,13 @@ targets:
     health_url: https://corelink.example.invalid/health
     enabled: false
 
+# Web Push from the dashboard app (P-006). Keys and device subscriptions live only in GitHub
+# Secrets; the public key is a repo variable that the Pages workflow writes into push.json.
 notifications:
-  provider: ntfy
-  topic_env: DUME_NTFY_TOPIC
-  server_url: https://ntfy.sh
+  provider: webpush
+  vapid_private_key_env: VAPID_PRIVATE_KEY
+  subscriptions_env: WEB_PUSH_SUBSCRIPTIONS
+  public_key_variable: VAPID_PUBLIC_KEY
 
 # Jarvis route names. Guesses until Stage 0 exists (P-010); defaults live in the code.
 routes:

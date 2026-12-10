@@ -58,9 +58,9 @@ The blueprint's D-### references mean the matching U-### here.
   weekly. Part of the full log (U-009). (Sir, 6 Dec 2026)
   - Status: Built (step 32; scheduled once U goes live) · Related: U-009
 - **U-016 · Their own home, separate from Jarvis**: a private website (dashboard with status, gauges, reports,
-  changelogs and a chat box to talk to DUM-E and U) plus alerts through a separate free push app (e.g. ntfy).
+  changelogs and a chat box to talk to DUM-E and U) plus alerts through free Web Push to the installed dashboard app (Sir chose this over ntfy).
   Never through Jarvis, so they still work and can warn Sir if Jarvis breaks or is taken over. (Sir, 6 Dec 2026)
-  - Status: In progress (dashboard built in step 33; steps 34-38, 42 next) · Related: U-001, U-009
+  - Status: In progress (dashboard built in steps 33-35; steps 36-38, 42 next) · Related: U-001, U-009
 - **U-017 · Security checks go to EDITH**: a separate guard (I-137) so nobody checks their own work. EDITH watches
   Jarvis, DUM-E and U for leaked keys, odd logins, strange actions and risky code in fixes, and reports on the
   same dashboard. (Sir, 6 Dec 2026)

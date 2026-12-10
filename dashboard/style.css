@@ -83,3 +83,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 @media(max-width:1100px){.boxes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.home{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.home .jarvis{grid-column:1/-1}.page{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.boxes{grid-template-columns:repeat(2,minmax(0,1fr))}.boxes .quota{grid-column:1/-1}.home{grid-template-columns:minmax(0,1fr)}.bay img{height:160px}.brand{font-size:24px}.ring{width:60px;height:60px}}
+.alerts-box{flex-basis:100%;background:var(--panel);border:1px solid var(--edge);border-radius:4px;padding:10px 12px;color:var(--ink)}
+.alerts-box p{margin:0 0 8px}
+.alerts-box textarea{width:100%;box-sizing:border-box;font:13px ui-monospace,monospace;color:var(--ink);background:var(--panel2);border:1px solid var(--edge);border-radius:4px;padding:6px}
