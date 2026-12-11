@@ -89,6 +89,10 @@ Audit 2026-12-08: Antigravity added stub files (no working code) for `u/`, `brid
        secret exists. 165 tests pass.
 - [ ] 37a. Sir: Healthchecks.io account, one check (period 4 h, grace 1 h), ping link into the
        `DUME_HEARTBEAT_URL` secret. (P-001)
+- [x] 37b. Patrol no longer depends on GitHub's schedule (P-015). The watchdog starts the patrol when it is
+       due (3.5 h old) and still alerts if it stalls (4.5 h). 169 tests pass.
+- [ ] 37c. Sir: free cron-job.org job that starts the watchdog every hour (fine-grained token, only this
+       repo, Actions read and write). (P-015)
 - [ ] 38. Kill switch button on the dashboard (safe way to flip `paused`, decided then). (U-016)
 - [ ] 39. Morning systems check line for Jarvis's brief. Needs Gate A and Sir's OK. (U-004)
 

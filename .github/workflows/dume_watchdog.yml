@@ -1,6 +1,8 @@
 name: DUM-E watchdog
 
-# Every hour at :37 (IST :07). Alerts if the patrol has stalled.
+# Every hour at :37 (IST :07). Starts the patrol when it is due and alerts if it has stalled.
+# P-015: GitHub drops many scheduled runs, so a free outside cron (cron-job.org) also starts this
+# workflow every hour through workflow_dispatch. The schedule below stays as a backup.
 on:
   schedule:
     - cron: "37 * * * *"
@@ -37,4 +39,17 @@ jobs:
 
       # A failed run makes GitHub email Sir.
       - name: Check the patrol heartbeat
+        id: heartbeat
+        continue-on-error: true
         run: python -m dume.watchdog latest_status.json
+
+      # P-015: start the patrol ourselves instead of waiting for GitHub's unreliable schedule.
+      - name: Start the patrol if due
+        if: steps.heartbeat.outputs.due == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run dume_patrol.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+      - name: Alert if stalled
+        if: steps.heartbeat.outcome == 'failure'
+        run: exit 1
