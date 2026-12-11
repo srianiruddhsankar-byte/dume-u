@@ -90,3 +90,12 @@ def test_public_push_key_comes_from_a_repo_variable():
     assert json.loads((DASH / "push.json").read_text(encoding="utf-8")) == {"vapid_public_key": ""}
     workflow = (DASH.parent / ".github/workflows/dashboard_pages.yml").read_text(encoding="utf-8")
     assert "vars.VAPID_PUBLIC_KEY" in workflow and "secrets." not in workflow
+
+
+def test_every_workflow_file_is_valid_yaml():
+    """A bad workflow file runs no jobs and fails silently (the dashboard never deployed)."""
+    import yaml
+
+    for path in (DASH.parent / ".github/workflows").glob("*.yml"):
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        assert isinstance(data, dict) and "jobs" in data, path.name

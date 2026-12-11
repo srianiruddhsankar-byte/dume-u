@@ -1,6 +1,6 @@
 # Problems (P-xxx)
 
-Known problems to solve, from the blueprint. Next free: P-013.
+Known problems to solve, from the blueprint. Next free: P-015.
 
 - **P-001 · Scheduled runs can be late or stop**: GitHub cron runs can be delayed, and a stalled DUM-E
   would go unnoticed. Fix: watchdog with a 4.5 h grace, plus an outside uptime watcher.
@@ -46,3 +46,7 @@ Known problems to solve, from the blueprint. Next free: P-013.
   `bridge/models.json` has no daily counts, so the quota gauges say "No use yet". Fix once U is live: U saves
   its daily call counts (counts only) where the patrol can read them.
   - Status: Open · Roadmap: step 34a
+- **P-013 · Dashboard never deployed (404)**: `dashboard_pages.yml` had a `run:` line with `: ` inside an unquoted
+  value (added in step 35), so GitHub could not read the file and ran no jobs. Fixed by making it a block (`run: |`);
+  a test now checks every workflow file is valid YAML. (Sir, 11 Dec 2026)
+  - Status: Done (2026-12-11) · Roadmap: step 33

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11
+- Fixed P-013: the dashboard page showed 404 because `dashboard_pages.yml` was not valid YAML, so it never
+  deployed. New test checks every workflow file parses. 166 tests pass.
+
 ## 2026-12-10
 - Step 37: outside watcher (`dume/outside_watcher.py`, P-001, U-016). After each patrol saves its results, it
   pings a free Healthchecks.io check, but only if `latest_status.json` is fresh. If GitHub or the patrol stalls,

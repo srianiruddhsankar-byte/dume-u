@@ -30,7 +30,8 @@ jobs:
       - name: Write the public push key
         env:
           VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
-        run: python -c "import json, os; json.dump({'vapid_public_key': os.environ.get('VAPID_PUBLIC_KEY', '')}, open('dashboard/push.json', 'w'))"
+        run: |
+          python -c "import json, os; json.dump({'vapid_public_key': os.environ.get('VAPID_PUBLIC_KEY', '')}, open('dashboard/push.json', 'w'))"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dashboard
