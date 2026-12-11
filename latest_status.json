@@ -1,8 +1,8 @@
 {
   "dume_heartbeat": {
-    "last_run_at": "2026-12-10T16:22:48+05:30",
+    "last_run_at": "2026-12-11T12:51:27+05:30",
     "dume_self_ok": true,
-    "next_expected_before": "2026-12-10T20:52:48+05:30"
+    "next_expected_before": "2026-12-11T17:21:27+05:30"
   },
   "overall_status": "GREEN",
   "morning_line": "All systems green, Sir.",
@@ -36,5 +36,49 @@
     "limits": {
       "ok": true
     }
+  },
+  "limits": {
+    "quotas": [
+      {
+        "model": "gemini-free-coder",
+        "provider": "google",
+        "role": "coder",
+        "daily_limit": 1000,
+        "used_percent": null
+      },
+      {
+        "model": "qwen-free-reviewer",
+        "provider": "openrouter",
+        "role": "reviewer",
+        "daily_limit": 1000,
+        "used_percent": null
+      },
+      {
+        "model": "groq-free-fallback",
+        "provider": "groq",
+        "role": "fallback",
+        "daily_limit": 14400,
+        "used_percent": null
+      }
+    ],
+    "keys": [
+      {
+        "name": "groq_api_key",
+        "provider": "groq",
+        "due": null,
+        "days_left": null,
+        "rotation_days": 90
+      },
+      {
+        "name": "github_pr_token",
+        "provider": "github",
+        "due": null,
+        "days_left": null,
+        "rotation_days": 90
+      }
+    ],
+    "warning_percent": 80,
+    "critical_percent": 95,
+    "key_warning_days": 7
   }
 }
