@@ -7,7 +7,7 @@ from pathlib import Path
 from bridge.status_publisher import IST
 from dume.inspector import InspectionResult
 from dume.run_patrol import check_limits
-from dume.watchdog import check_heartbeat
+from dume.watchdog import check_heartbeat, main as watchdog_main, patrol_due
 from dume.weekly_digest import prune_old_files, update_weekly_health
 
 NOW = datetime(2026, 12, 8, 18, 0, tzinfo=IST)
@@ -27,6 +27,21 @@ def test_watchdog_ok_when_recent_and_alerts_when_stale(tmp_path: Path) -> None:
 
 def test_watchdog_alerts_when_status_missing(tmp_path: Path) -> None:
     assert check_heartbeat(tmp_path / "nope.json", now=NOW)[0] is False
+
+
+def test_patrol_due_after_three_and_a_half_hours_or_no_status(tmp_path: Path) -> None:
+    status = tmp_path / "latest_status.json"
+    assert patrol_due(_status(status, NOW - timedelta(hours=3)), now=NOW) is False
+    assert patrol_due(_status(status, NOW - timedelta(hours=3.5)), now=NOW) is True
+    assert patrol_due(tmp_path / "nope.json", now=NOW) is True
+
+
+def test_watchdog_writes_due_flag_for_the_workflow(tmp_path: Path, monkeypatch) -> None:
+    out = tmp_path / "github_output"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    monkeypatch.setattr("sys.argv", ["watchdog", str(tmp_path / "nope.json")])
+    assert watchdog_main() == 1
+    assert out.read_text() == "due=true\n"
 
 
 def _log(root: Path, runs: list[tuple[datetime, bool]]) -> None:

@@ -1,6 +1,6 @@
 # Problems (P-xxx)
 
-Known problems to solve, from the blueprint. Next free: P-015.
+Known problems to solve, from the blueprint. Next free: P-016.
 
 - **P-001 · Scheduled runs can be late or stop**: GitHub cron runs can be delayed, and a stalled DUM-E
   would go unnoticed. Fix: watchdog with a 4.5 h grace, plus an outside uptime watcher.
@@ -50,3 +50,9 @@ Known problems to solve, from the blueprint. Next free: P-015.
   value (added in step 35), so GitHub could not read the file and ran no jobs. Fixed by making it a block (`run: |`);
   a test now checks every workflow file is valid YAML. (Sir, 11 Dec 2026)
   - Status: Done (2026-12-11) · Roadmap: step 33
+- **P-015 · GitHub drops most scheduled runs**: from 9 to 11 Dec 2026 the 4-hourly patrol ran only 3 times
+  in about 34 h, and the hourly watchdog also only 3 times (each failing, rightly, because the patrol was
+  late). GitHub's schedule is best effort and drops runs when busy. Fix: the watchdog now starts the patrol
+  itself when it is due (3.5 h), and a free outside cron (cron-job.org) starts the watchdog every hour
+  through `workflow_dispatch`, so DUM-E no longer depends on GitHub's schedule. (Sir, 11 Dec 2026)
+  - Status: Done (2026-12-11; live once Sir sets up step 37c) · Roadmap: steps 37b, 37c

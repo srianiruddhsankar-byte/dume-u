@@ -1,6 +1,9 @@
 # Changelog
 
 ## 2026-12-11
+- Fixed P-015: GitHub was dropping most scheduled patrol and watchdog runs. The hourly watchdog now starts the
+  patrol itself when it is due (3.5 h) and still alerts if it stalls (4.5 h). A free outside cron (cron-job.org,
+  step 37c) will start the watchdog every hour, so DUM-E no longer relies on GitHub's schedule. 169 tests pass.
 - Fixed P-013: the dashboard page showed 404 because `dashboard_pages.yml` was not valid YAML, so it never
   deployed. New test checks every workflow file parses. 166 tests pass.
 
