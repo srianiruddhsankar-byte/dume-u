@@ -1,8 +1,8 @@
 {
   "dume_heartbeat": {
-    "last_run_at": "2026-12-12T09:17:35+05:30",
+    "last_run_at": "2026-12-12T15:48:32+05:30",
     "dume_self_ok": true,
-    "next_expected_before": "2026-12-12T13:47:35+05:30"
+    "next_expected_before": "2026-12-12T20:18:32+05:30"
   },
   "overall_status": "GREEN",
   "morning_line": "All systems green, Sir.",
