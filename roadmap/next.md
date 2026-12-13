@@ -87,8 +87,8 @@ Audit 2026-12-08: Antigravity added stub files (no working code) for `u/`, `brid
        Built: `dume/outside_watcher.py`; patrol pings Healthchecks.io (free) after saving results, only if
        `latest_status.json` is fresh. No ping in 5 h = email to Sir. Silent until the `DUME_HEARTBEAT_URL`
        secret exists. 165 tests pass.
-- [ ] 37a. Sir: Healthchecks.io account, one check (period 4 h, grace 1 h), ping link into the
-       `DUME_HEARTBEAT_URL` secret. (P-001)
+- [x] 37a. Sir: Healthchecks.io account, one check (period 4 h, grace 1 h), ping link into the
+       `DUME_HEARTBEAT_URL` secret. (P-001) Done 2026-12-13: check turned Up after a patrol.
 - [x] 37b. Patrol no longer depends on GitHub's schedule (P-015). The watchdog starts the patrol when it is
        due (3.5 h old) and still alerts if it stalls (4.5 h). 169 tests pass.
 - [ ] 37c. Sir: free cron-job.org job that starts the watchdog every hour (fine-grained token, only this

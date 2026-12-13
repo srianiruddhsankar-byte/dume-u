@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-13
+- Step 37a done by Sir: Healthchecks.io check is Up, `DUME_HEARTBEAT_URL` secret saved (P-001).
+
 ## 2026-12-11
 - Fixed P-015: GitHub was dropping most scheduled patrol and watchdog runs. The hourly watchdog now starts the
   patrol itself when it is due (3.5 h) and still alerts if it stalls (4.5 h). A free outside cron (cron-job.org,
