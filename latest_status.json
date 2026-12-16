@@ -1,13 +1,13 @@
 {
   "dume_heartbeat": {
-    "last_run_at": "2026-12-16T06:13:46+05:30",
+    "last_run_at": "2026-12-16T12:42:59+05:30",
     "dume_self_ok": true,
-    "next_expected_before": "2026-12-16T10:43:46+05:30"
+    "next_expected_before": "2026-12-16T17:12:59+05:30"
   },
   "overall_status": "GREEN",
   "morning_line": "All systems green, Sir.",
   "weekly_reliability_pct": 100.0,
-  "last_week_reliability_pct": null,
+  "last_week_reliability_pct": 100.0,
   "checks": {
     "cleanup": {
       "ok": true,
